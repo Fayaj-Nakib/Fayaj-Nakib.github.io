@@ -1,14 +1,3 @@
 {
-  "direction": "Preparing for German Master's applications for Winter Semester 2027/28, including universities of applied sciences. My interests connect software engineering, databases and systems integration with practical implementation.",
-  "thesis": "I-SORT was my undergraduate group thesis: an IoT-enhanced sorting-robot prototype. I led the team, contributed to robot programming and assembly decisions, and guided teammates during assembly. The prototype moved and dropped products; time and budget constraints prevented full validation.",
-  "ielts": {
-    "type": "IELTS Academic",
-    "date": "29 August 2025",
-    "overall": "6.5",
-    "listening": "7.0",
-    "reading": "6.5",
-    "writing": "6.0",
-    "speaking": "6.0"
-  },
-  "german": "German studies are ongoing. No certified CEFR level is claimed."
+  "thesis": "I-SORT was my undergraduate group thesis: an IoT-enhanced sorting-robot prototype. I led the team, contributed to robot programming and assembly decisions, and guided teammates during assembly. The prototype moved and dropped products; time and budget constraints prevented full validation."
 }

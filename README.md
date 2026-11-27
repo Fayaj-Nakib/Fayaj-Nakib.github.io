@@ -1,6 +1,6 @@
 # Software engineering portfolio
 
-English-language portfolio for Md. Fayaj Nakib, with backend and full-stack engineering experience, evidence-based project case studies and a Germany-focused academic direction.
+English-language portfolio for Md. Fayaj Nakib, with backend and full-stack engineering experience, evidence-based project case studies and a focus on current opportunities in Bangladesh, international teams and remote work.
 
 Live: https://fayajnakib.com
 
@@ -15,7 +15,7 @@ npm run lint
 npm run build
 ```
 
-Next.js Pages Router exports a static site to `out/`. Tailwind CSS and Framer Motion retain the existing visual design. Essential content and native case-study disclosures work without JavaScript. No backend, analytics, contact form or production testing dependencies are required. Request CV leads to LinkedIn contact.
+Next.js Pages Router exports a static site to `out/`. Tailwind CSS and Framer Motion retain the existing visual design. Essential content and native case-study disclosures work without JavaScript. No backend, analytics or production testing dependencies are required. Request CV leads to the contact section, with an EmailJS form and LinkedIn contact.
 
 `npm run build` automatically runs the export guard: private-file exclusion, PDF signatures, internal fragments/assets, canonical metadata, sitemap and robots checks. GitHub Actions runs installation, dependency audit, lint and guarded build before deploying only `out/`.
 
@@ -36,6 +36,12 @@ $env:PORTFOLIO_SMOKE_OUTPUT = '.private/completion/browser-results.json'
 node docs/portfolio-audit/batch-1-browser-smoke.cjs
 ```
 
-Run after building. The runner tests 18 viewport/theme/script scenarios, six axe scans and 200% text resizing. To test production, set `PORTFOLIO_SMOKE_ORIGIN=https://fayajnakib.com` and `PORTFOLIO_SMOKE_EXTERNAL=allow`. It never submits messages. Results belong in ignored storage. Automated checks supplement manual review; they are not a WCAG certification.
+Run after building. The runner tests 18 viewport/theme/script scenarios, six axe scans, 200% text resizing and mocked contact scenarios. Set `PORTFOLIO_SMOKE_CONTACT_ONLY=1` to rerun only contact checks against an unchanged build. To test production, set `PORTFOLIO_SMOKE_ORIGIN=https://fayajnakib.com` and `PORTFOLIO_SMOKE_EXTERNAL=allow`. Contact submissions are intercepted and mocked; no real messages are sent. Results belong in ignored storage. Automated checks supplement manual review; they are not a WCAG certification.
 
 See [the completion report](docs/PORTFOLIO-COMPLETION-REPORT.md) for results, limitations and routine maintenance.
+
+## Contact configuration
+
+The form calls EmailJS only on submission. `data/contact.json` contains browser-public service/template identifiers and a public key, never a private key or recipient address. The notification template must use a fixed recipient, have automatic replies disabled and retain provider-side abuse controls. These settings were confirmed by the owner; they are not independently inspected by the build. Client validation, a honeypot and a 30-second attempt limit supplement provider controls. Do not add an automatic-reply template or dynamic recipient parameter.
+
+The UI describes EmailJS and connected-mail-provider processing. Test submissions must be intercepted and mocked; never send real messages during automated tests. Detailed language records and application plans remain private.

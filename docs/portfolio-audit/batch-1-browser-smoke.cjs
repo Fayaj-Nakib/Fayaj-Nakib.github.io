@@ -26,6 +26,11 @@ async function main() {
   const origin = process.env.PORTFOLIO_SMOKE_ORIGIN || `http://127.0.0.1:${server.address().port}`
   const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
   try {
+    if (process.env.PORTFOLIO_SMOKE_CONTACT_ONLY === '1') {
+      await checkContact(browser, origin)
+      evidence.status = 'PASS'
+      return
+    }
     for (const mode of ['normal', 'no-js', 'failed-scripts', 'delayed-scripts', 'reduced-motion']) {
       for (const width of (mode === 'normal' ? [320, 375, 768, 1024, 1440] : [375])) {
         for (const theme of ['light', 'dark']) {
@@ -87,7 +92,7 @@ async function main() {
               await page.locator('nav details summary').click()
               await page.locator('nav details a[href="#projects"]').click()
               assert(await page.locator('nav details').evaluate(el => el.open))
-              assert.equal(await page.locator('form').isVisible(), false)
+              assert.equal(await page.locator('#contact button[type="submit"]').isDisabled(), true)
             }
           }
           await page.locator('#projects > div > details > summary').click()
@@ -139,12 +144,92 @@ async function main() {
     await checkContent(reflowPage)
     evidence.textResize200Percent = 'PASS at 1280px; 320px cases separately cover reflow width'
     await reflow.close()
+    await checkContact(browser, origin)
     assert.equal(evidence.emailRequests, 0)
     evidence.status = 'PASS'
   } finally {
     await browser.close()
     server.close()
     fs.writeFileSync(process.env.PORTFOLIO_SMOKE_OUTPUT || 'docs/portfolio-audit/batch-1-browser-results.json', JSON.stringify(evidence, null, 2) + '\n')
+  }
+}
+
+async function checkContact(browser, origin) {
+  const context = await browser.newContext({ viewport: { width: 375, height: 900 } })
+  let responseMode = 'success'
+  let releaseResponse
+  const requests = []
+  await context.route('**/*', async route => {
+    const request = route.request()
+    if (request.url() === 'https://api.emailjs.com/api/v1.0/email/send') {
+      assert.equal(request.method(), 'POST')
+      requests.push(request.postDataJSON())
+      if (responseMode === 'network') return route.abort()
+      if (responseMode === 'hold') await new Promise(resolve => { releaseResponse = resolve })
+      return route.fulfill({ status: responseMode === 'error' ? 400 : responseMode === 'rate' ? 429 : 200, contentType: 'text/plain', body: responseMode === 'error' ? 'Private provider details must not be displayed' : 'OK' })
+    }
+    return request.url().startsWith(origin) ? route.continue() : route.abort()
+  })
+  const page = await context.newPage()
+  const start = async () => {
+    await page.goto(origin, { waitUntil: 'networkidle' })
+    await page.waitForFunction(() => !document.querySelector('#contact fieldset').disabled)
+  }
+  const fill = async () => {
+    await page.locator('#contact-name').fill('Portfolio Test')
+    await page.locator('#contact-email').fill('portfolio-test@example.invalid')
+    await page.locator('#contact-subject').fill('Mock submission only')
+    await page.locator('#contact-message').fill('Automated local mock. Never deliver this message.')
+  }
+  const send = () => page.locator('#contact button[type="submit"]').click()
+  try {
+    await start()
+    await send()
+    assert.equal(requests.length, 0)
+    assert.equal(await page.locator('#contact-name').evaluate(el => el.validity.valueMissing), true)
+    await fill()
+    await page.locator('#contact-email').fill('invalid')
+    await send()
+    assert.equal(requests.length, 0)
+    assert.equal(await page.locator('#contact-email').evaluate(el => el.validity.typeMismatch), true)
+    await fill()
+    await page.locator('#contact-website').evaluate(el => { el.value = 'spam' })
+    await send()
+    await page.locator('#contact [role="alert"]').waitFor()
+    assert.equal(requests.length, 0)
+    await page.locator('#contact-website').evaluate(el => { el.value = '' })
+    responseMode = 'hold'
+    await send()
+    await page.waitForFunction(() => document.querySelector('#contact fieldset').disabled)
+    assert.equal(await page.locator('#contact button[type="submit"]').textContent(), 'Sending…')
+    while (!releaseResponse) await page.waitForTimeout(10)
+    releaseResponse()
+    await page.getByRole('status').filter({ hasText: 'Your message has been submitted' }).waitFor()
+    assert.equal(requests.length, 1, 'No automatic reply request is allowed')
+    assert.deepEqual(Object.keys(requests[0]).sort(), ['service_id', 'template_id', 'template_params', 'user_id'])
+    assert.deepEqual(Object.keys(requests[0].template_params).sort(), ['email', 'message', 'name', 'subject'])
+    const config = JSON.parse(fs.readFileSync('data/contact.json', 'utf8'))
+    assert.equal(requests[0].template_id, config.templateId)
+    assert.equal(requests[0].service_id, config.serviceId)
+    assert.equal(requests[0].user_id, config.publicKey)
+    assert.equal(await page.locator('#contact-message').inputValue(), '')
+    await fill()
+    await send()
+    await page.locator('#contact [role="alert"]').filter({ hasText: 'Please wait 30 seconds' }).waitFor()
+    assert.equal(requests.length, 1)
+    for (const mode of ['error', 'rate', 'network']) {
+      responseMode = mode
+      await start()
+      await fill()
+      await send()
+      await page.locator('#contact [role="alert"]').waitFor()
+      assert(!(await page.locator('#contact [role="alert"]').textContent()).includes('Private provider details'))
+      assert((await page.locator('#contact-message').inputValue()).length > 0)
+      assert.equal(await page.locator('#contact button[type="submit"]').isDisabled(), false)
+    }
+    evidence.contact = { status: 'PASS', mockedRequests: requests.length, realMessages: 0, checks: ['required fields', 'email validation', 'honeypot', 'loading', 'success', 'fixed template', 'no automatic replies', 'attempt throttling', 'HTTP error', 'rate limit', 'network error'] }
+  } finally {
+    await context.close()
   }
 }
 

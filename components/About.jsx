@@ -104,7 +104,7 @@ export default function About() {
                             transition={{ delay: 0.24, duration: 0.4 }}
                             className="text-gray-600 dark:text-gray-400 leading-relaxed text-base"
                         >
-                            Competitive programming and my undergraduate group thesis shaped my approach to problem-solving. I am preparing for further study in Germany while continuing to develop as a software engineer. Architecture, database engineering, platform engineering and SRE are areas I want to deepen, rather than claims of specialist experience.
+                            Based in Dhaka, I am interested in software engineering opportunities in Bangladesh, as well as international and remote roles. Competitive programming and my undergraduate group thesis shaped my approach to problem-solving. I bring experience across backend development, full-stack applications, IoT and systems integration, automated testing and Linux production deployment.
                         </motion.p>
 
                         {/* Values */}

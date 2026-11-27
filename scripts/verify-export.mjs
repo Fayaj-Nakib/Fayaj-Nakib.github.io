@@ -34,7 +34,7 @@ const person = JSON.parse(jsonLd[1])
 assert.equal(person.url, 'https://fayajnakib.com/')
 assert.equal(person.image, 'https://fayajnakib.com/profile.jpg')
 assert(!html.includes('tel:') && !html.includes('"telephone"'), 'Personal phone reintroduced')
-assert(!/mailto:|api\.emailjs\.com/.test(html), 'Private contact or form service reintroduced')
+assert(!/mailto:/.test(html), 'Private contact address reintroduced')
 assert(!person.email && !person.address, 'Personal contact structured data reintroduced')
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
 for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
@@ -61,4 +61,13 @@ assert(fs.readFileSync('out/robots.txt', 'utf8').includes('Sitemap: https://faya
 const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8')
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]), ['https://fayajnakib.com/'], 'Unexpected sitemap URLs')
 assert(html.includes('/profile-208.webp') && html.includes('/profile-416.webp'), 'Missing responsive portrait sources')
-console.log('PASS: export assets, fragment links, canonical domain, visible HTML and withheld-document checks')
+
+const prohibitedPublicContent = /\bGerman(?:y)?\b|Werkstudent|Winter Semester|2027\/28|relocation|Master['’]?s applications|work (?:authorization|eligibility)|admission eligibility|German language/i
+for (const text of [...files('out').filter(file => /\.(html|json|js|txt|xml)$/.test(file)).map(file => fs.readFileSync(file, 'utf8')), fs.readFileSync('README.md', 'utf8'), fs.readFileSync('docs/PORTFOLIO-COMPLETION-REPORT.md', 'utf8')]) {
+  assert(!prohibitedPublicContent.test(text), 'Private application plans entered public content')
+}
+assert(!html.includes('IELTS Academic') && !html.includes('Language qualifications'), 'Detailed language record reintroduced')
+const contact = JSON.parse(fs.readFileSync('data/contact.json', 'utf8'))
+assert.deepEqual(Object.keys(contact).sort(), ['publicKey', 'serviceId', 'templateId'])
+assert(Object.values(contact).every(value => typeof value === 'string' && /^[-\w]+$/.test(value)), 'Invalid browser-public contact configuration')
+console.log('PASS: export privacy, public positioning, contact configuration, assets, links and metadata')

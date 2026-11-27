@@ -20,7 +20,7 @@ export default function Education() {
                         Education<span className="text-brand-accent">.</span>
                     </h2>
                     <p className="mt-3 text-gray-500 dark:text-gray-400 text-base max-w-2xl">
-                        Academic preparation, a group thesis prototype and language qualifications.
+                        Academic qualifications and an undergraduate group thesis prototype.
                     </p>
                 </div>
 
@@ -57,21 +57,11 @@ export default function Education() {
                         </motion.div>
                     ))}
                 </div>
-                <div className="mt-8 grid md:grid-cols-2 gap-6 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                <div className="mt-8 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                     <div className="rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
-                        <h3 className="font-bold text-base text-gray-900 dark:text-white">Academic direction</h3>
-                        <p className="mt-3">{academic.direction}</p>
+                        <h3 className="font-bold text-base text-gray-900 dark:text-white">Undergraduate thesis</h3>
                         <p className="mt-3">{academic.thesis}</p>
                         <a className="inline-flex min-h-11 items-center mt-3 underline text-brand-primary dark:text-brand-accent" href="#case-isort">Read the I-SORT case study</a>
-                    </div>
-                    <div className="rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
-                        <h3 className="font-bold text-base text-gray-900 dark:text-white">Language qualifications</h3>
-                        <p className="mt-3">{academic.ielts.type} · {academic.ielts.date} · Overall {academic.ielts.overall}</p>
-                        <dl className="mt-3 grid grid-cols-2 gap-3">
-                            {['listening', 'reading', 'writing', 'speaking'].map(skill => <div key={skill}><dt className="capitalize">{skill}</dt><dd className="font-semibold text-gray-900 dark:text-white">{academic.ielts[skill]}</dd></div>)}
-                        </dl>
-                        <p className="mt-4">{academic.german}</p>
-                        <p className="mt-3">Programme requirements and accepted test dates vary. These qualifications do not establish admission or work eligibility.</p>
                     </div>
                 </div>
             </motion.div>
