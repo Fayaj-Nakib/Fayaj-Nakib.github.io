@@ -7,8 +7,8 @@ export default function Education() {
     return (
         <section id="education" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
             <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                initial={false}
+                whileInView={{ y: [12, 0], opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
             >
@@ -27,8 +27,8 @@ export default function Education() {
                     {education.map((edu, idx) => (
                         <motion.div
                             key={idx}
-                            initial={{ y: 20, opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
+                            initial={false}
+                            whileInView={{ y: [12, 0], opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1, duration: 0.4 }}
                             className="p-6 bg-white dark:bg-gray-800/70 rounded-2xl border border-gray-100 dark:border-gray-700 border-l-[3px] border-l-brand-accent shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-250"

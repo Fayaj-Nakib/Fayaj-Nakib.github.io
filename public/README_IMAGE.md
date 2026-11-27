@@ -11,7 +11,7 @@ To add your profile image:
 
 The image is displayed in a stable 3:4 rounded portrait card in the Hero section,
 176 px wide on mobile and 208 px wide from tablet upward. The availability caption
-sits beneath the image and does not overlap it. The original photograph is preserved.
+sits beneath the image and does not overlap it. The visible photograph is preserved; unnecessary embedded metadata is removed.
 
 If you want to use a different filename, update the Image source in `components/Hero.jsx`.
 

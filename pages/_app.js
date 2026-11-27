@@ -1,8 +1,14 @@
 import '../styles/globals.css'
 import Head from 'next/head'
 import { MotionConfig } from 'framer-motion'
+import { useEffect } from 'react'
 
 export default function App({ Component, pageProps }) {
+  useEffect(() => {
+    document.documentElement.classList.add('portfolio-enhanced')
+    return () => document.documentElement.classList.remove('portfolio-enhanced')
+  }, [])
+
   // Structured Data (JSON-LD) for SEO
   const structuredData = {
     "@context": "https://schema.org",
@@ -10,17 +16,8 @@ export default function App({ Component, pageProps }) {
     "name": "Fayaj Nakib",
     "jobTitle": "Software Engineer",
     "description": "Software engineer specializing in backend systems, REST APIs, PostgreSQL, IoT integrations, payment automation, and DevOps.",
-    "url": "https://fayaj-nakib.github.io/",
-    "image": "https://fayaj-nakib.github.io/profile.jpg",
-    "email": "fayaj.nakib.dev@gmail.com",
-    "telephone": "+8801920899997",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Dhaka",
-      "addressRegion": "Dhaka",
-      "postalCode": "1216",
-      "addressCountry": "BD"
-    },
+    "url": "https://fayajnakib.com/",
+    "image": "https://fayajnakib.com/profile.jpg",
     "sameAs": [
       "https://github.com/Fayaj-Nakib",
       "https://www.linkedin.com/in/fayajnakib/"
@@ -57,18 +54,18 @@ export default function App({ Component, pageProps }) {
       <Head>
         <title>Fayaj Nakib | Software Engineer — Backend &amp; DevOps</title>
         <meta name="description" content="Software engineer specializing in backend systems, REST APIs, PostgreSQL, IoT integrations, payment automation, and DevOps." />
-        <link rel="canonical" href="https://fayaj-nakib.github.io/" />
+        <link rel="canonical" href="https://fayajnakib.com/" />
         <meta name="theme-color" content="#064E3B" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://fayaj-nakib.github.io/" />
+        <meta property="og:url" content="https://fayajnakib.com/" />
         <meta property="og:title" content="Fayaj Nakib | Software Engineer — Backend &amp; DevOps" />
         <meta property="og:description" content="Software engineer specializing in backend systems, REST APIs, PostgreSQL, IoT integrations, payment automation, and DevOps." />
-        <meta property="og:image" content="https://fayaj-nakib.github.io/profile.jpg" />
+        <meta property="og:image" content="https://fayajnakib.com/profile.jpg" />
         <meta property="og:image:alt" content="Fayaj Nakib" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Fayaj Nakib | Software Engineer — Backend &amp; DevOps" />
         <meta name="twitter:description" content="Software engineer specializing in backend systems, REST APIs, PostgreSQL, IoT integrations, payment automation, and DevOps." />
-        <meta name="twitter:image" content="https://fayaj-nakib.github.io/profile.jpg" />
+        <meta name="twitter:image" content="https://fayajnakib.com/profile.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
           type="application/ld+json"

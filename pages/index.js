@@ -111,20 +111,18 @@ export default function Home({ yearsExperience, buildYear }) {
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-4">Contact</h3>
               <div className="flex flex-col gap-2.5">
-                <a href="mailto:fayaj.nakib.dev@gmail.com" className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-accent transition-colors w-fit">
-                  fayaj.nakib.dev@gmail.com
+                <a href="https://www.linkedin.com/in/fayajnakib/" className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-accent transition-colors w-fit">
+                  Contact on LinkedIn
                 </a>
                 <span className="text-sm text-gray-500 dark:text-gray-400">Dhaka, Bangladesh</span>
                 <a
-                  href="/Fayaj_Nakib_CV_2026.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#contact"
                   className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary dark:text-brand-accent hover:underline w-fit"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
-                  View Resume
+                  Request CV
                 </a>
               </div>
             </div>

@@ -1,0 +1,152 @@
+// Optional local audit runner. Dependencies live in TEMP, never the site bundle.
+const fs = require('node:fs')
+const path = require('node:path')
+const http = require('node:http')
+const assert = require('node:assert/strict')
+const crypto = require('node:crypto')
+const toolsRoot = path.join(process.env.TEMP, 'portfolio-batch1-tools/node_modules')
+const { chromium } = require(path.join(toolsRoot, 'playwright-core'))
+const axe = fs.readFileSync(path.join(toolsRoot, 'axe-core/axe.min.js'), 'utf8')
+const root = path.resolve('out')
+const evidence = { checkedAt: new Date().toISOString(), exportedHtmlSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'index.html'))).digest('hex'), cases: [], externalRequestsBlocked: process.env.PORTFOLIO_SMOKE_EXTERNAL !== 'allow', emailRequests: 0 }
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.json': 'application/json' }
+const server = http.createServer((req, res) => {
+  let filename = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://local').pathname))
+  if (filename === root) filename = path.join(root, 'index.html')
+  if (!filename.startsWith(root + path.sep)) { res.writeHead(403); return res.end() }
+  if (!fs.existsSync(filename) || !fs.statSync(filename).isFile()) {
+    res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end(fs.readFileSync(path.join(root, '404.html')))
+  }
+  res.writeHead(200, { 'Content-Type': types[path.extname(filename)] || 'application/octet-stream' })
+  fs.createReadStream(filename).pipe(res)
+})
+
+async function main() {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  const origin = process.env.PORTFOLIO_SMOKE_ORIGIN || `http://127.0.0.1:${server.address().port}`
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
+  try {
+    for (const mode of ['normal', 'no-js', 'failed-scripts', 'delayed-scripts', 'reduced-motion']) {
+      for (const width of (mode === 'normal' ? [320, 375, 768, 1024, 1440] : [375])) {
+        for (const theme of ['light', 'dark']) {
+          const context = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: mode !== 'no-js', colorScheme: theme, reducedMotion: mode === 'reduced-motion' ? 'reduce' : 'no-preference' })
+          const page = await context.newPage()
+          const errors = []
+          const consoleErrors = []
+          page.on('pageerror', error => errors.push(error.name))
+          page.on('console', message => { if (message.type() === 'error' && !message.text().includes('net::ERR_FAILED')) consoleErrors.push(message.text().includes('hydration') ? 'hydration' : 'console error') })
+          let releaseScripts
+          const gate = new Promise(resolve => { releaseScripts = resolve })
+          await page.route('**/*', async route => {
+            const url = route.request().url()
+            if (!url.startsWith(origin)) {
+              if (url.includes('emailjs')) evidence.emailRequests++
+              return process.env.PORTFOLIO_SMOKE_EXTERNAL === 'allow' ? route.continue() : route.abort()
+            }
+            if (route.request().resourceType() === 'script') {
+              if (mode === 'failed-scripts') return route.abort()
+              if (mode === 'delayed-scripts') await gate
+            }
+            return route.continue()
+          })
+          await page.goto(origin, { waitUntil: 'commit' })
+          await page.locator('#contact').waitFor({ state: 'attached' })
+          if (mode === 'delayed-scripts') {
+            assert.equal(await page.locator('html').evaluate(el => el.classList.contains('portfolio-enhanced')), false)
+            await checkContent(page)
+            releaseScripts()
+          }
+          if (['normal', 'reduced-motion', 'delayed-scripts'].includes(mode)) {
+            await page.waitForFunction(() => document.documentElement.classList.contains('portfolio-enhanced'))
+          }
+          await page.waitForTimeout(500)
+          await checkContent(page)
+          await page.keyboard.press('Tab')
+          assert(await page.locator('.skip-link').evaluate(el => el === document.activeElement), 'Skip link is not first keyboard target')
+          const requestCv = page.locator('a[href="#contact"]').filter({ hasText: /^Request CV$/ }).filter({ visible: true }).first()
+          assert.equal(await requestCv.getAttribute('target'), null)
+          await requestCv.click()
+          assert.equal(new URL(page.url()).hash, '#contact')
+          assert.equal(await page.locator('a[href^="tel:"]').count(), 0)
+          const interactive = ['normal', 'reduced-motion', 'delayed-scripts'].includes(mode)
+          if (width < 1024) {
+            if (interactive) {
+              const menu = page.locator('button[aria-controls="mobile-navigation"]')
+              await menu.click()
+              await page.waitForFunction(() => document.querySelector('button[aria-controls="mobile-navigation"]').getAttribute('aria-expanded') === 'true')
+              assert.equal(await menu.getAttribute('aria-expanded'), 'true')
+              await page.keyboard.press('Escape')
+              await page.waitForFunction(() => document.querySelector('button[aria-controls="mobile-navigation"]').getAttribute('aria-expanded') === 'false')
+              assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+              assert(await menu.evaluate(el => el === document.activeElement))
+              await menu.click()
+              await page.locator('#mobile-navigation a[href="#projects"]').click()
+              await page.waitForFunction(() => document.querySelector('button[aria-controls="mobile-navigation"]').getAttribute('aria-expanded') === 'false')
+              assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+            } else {
+              await page.locator('nav details summary').click()
+              await page.locator('nav details a[href="#projects"]').click()
+              assert(await page.locator('nav details').evaluate(el => el.open))
+              assert.equal(await page.locator('form').isVisible(), false)
+            }
+          }
+          await page.locator('#projects details summary').click()
+          if (interactive) {
+            if (width < 1024) await page.getByRole('button', { name: 'Open navigation menu' }).click()
+            const toggle = page.getByRole('switch').filter({ visible: true }).first()
+            const before = await toggle.getAttribute('aria-checked')
+            await toggle.click()
+            assert.notEqual(await toggle.getAttribute('aria-checked'), before)
+            await toggle.click()
+            if (width < 1024) await page.keyboard.press('Escape')
+            const courses = page.locator('#certifications button[aria-expanded]').first()
+            await courses.click()
+            await page.waitForFunction(() => document.querySelector('#certifications button[aria-expanded]').getAttribute('aria-expanded') === 'true')
+            assert.equal(await courses.getAttribute('aria-expanded'), 'true')
+          }
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)
+          assert.equal(overflow, false, 'Horizontal overflow')
+          assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://fayajnakib.com/')
+          assert.equal(await page.locator('img').first().evaluate(el => el.complete && el.naturalWidth > 0), true)
+          let violations = []
+          if (width === 375 && interactive) {
+            // Theme colors transition for 300ms; audit their settled state.
+            await page.waitForTimeout(700)
+            await page.addScriptTag({ content: axe })
+            const result = await page.evaluate(async () => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } }))
+            violations = result.violations.map(v => ({ id: v.id, impact: v.impact, count: v.nodes.length, targets: v.nodes.map(node => node.target) }))
+          }
+          evidence.cases.push({ mode, width, theme, contentVisible: true, requestCv: 'PASS', skipLink: 'PASS', overflow, pageErrors: errors, consoleErrors, accessibilityScanned: width === 375 && interactive, accessibilityViolations: violations })
+          assert.equal(errors.length, 0, 'Browser exception')
+          assert.equal(consoleErrors.length, 0, 'Unexpected console error')
+          assert.equal(violations.length, 0, 'Accessibility violations')
+          await context.close()
+        }
+      }
+    }
+    assert.equal(evidence.emailRequests, 0)
+    evidence.status = 'PASS'
+  } finally {
+    await browser.close()
+    server.close()
+    fs.writeFileSync(process.env.PORTFOLIO_SMOKE_OUTPUT || 'docs/portfolio-audit/batch-1-browser-results.json', JSON.stringify(evidence, null, 2) + '\n')
+  }
+}
+
+async function checkContent(page) {
+  for (const selector of ['h1', '#about h2', '#experience h2', '#projects h2', '#skills h2', '#education h2', '#awards h2', '#contact h2']) {
+    const visible = await page.locator(selector).evaluate(el => {
+      for (let node = el; node; node = node.parentElement) {
+        const style = getComputedStyle(node)
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false
+      }
+      return el.getBoundingClientRect().height > 0
+    })
+    assert(visible, `Content hidden: ${selector}`)
+  }
+}
+main().then(() => console.log('PASS: browser smoke matrix; sanitized evidence saved')).catch(error => {
+  server.close()
+  console.error(error.stack.split('\n').slice(0, 5).join('\n'))
+  process.exitCode = 1
+})

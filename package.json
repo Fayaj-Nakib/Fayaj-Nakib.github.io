@@ -7,12 +7,13 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "export": "next build"
+    "export": "npm run build",
+    "postbuild": "node scripts/verify-export.mjs",
+    "verify:export": "node scripts/verify-export.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "framer-motion": "^12.38.0",
-    "next": "^16.0.7",
+    "next": "16.4.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
@@ -21,7 +22,10 @@
     "autoprefixer": "^10.4.21",
     "baseline-browser-mapping": "^2.11.1",
     "eslint": "^9",
-    "eslint-config-next": "16.0.1",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

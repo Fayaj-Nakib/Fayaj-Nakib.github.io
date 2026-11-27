@@ -7,8 +7,8 @@ export default function Experience() {
     return (
         <section id="experience" className="max-w-6xl mx-auto px-6 py-16 md:py-24" aria-labelledby="experience-heading">
             <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                initial={false}
+                whileInView={{ y: [12, 0], opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
             >
@@ -30,8 +30,8 @@ export default function Experience() {
                     {items.map((it, idx) => (
                         <motion.div
                             key={it.org}
-                            initial={{ y: 20, opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
+                            initial={false}
+                            whileInView={{ y: [12, 0], opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1, duration: 0.4 }}
                             className="relative md:pl-14"

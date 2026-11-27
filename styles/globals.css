@@ -179,3 +179,12 @@ button[role="switch"]::after { content: ''; position: absolute; inset: -9px 0; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* Keep the static document usable before hydration or when scripts fail. */
+html:not(.portfolio-enhanced) .enhanced-only { display: none !important; }
+.portfolio-enhanced .fallback-only { display: none !important; }
+html:not(.portfolio-enhanced) .line-clamp-4 {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}

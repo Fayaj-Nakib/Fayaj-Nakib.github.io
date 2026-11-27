@@ -116,12 +116,10 @@ export default function Nav() {
                     <div className="w-px h-5 bg-gray-200 dark:bg-gray-700 mx-2" />
 
                     <a
-                        href="/Fayaj_Nakib_CV_2026.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="#contact"
                         className="px-4 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-600 dark:text-gray-300 hover:border-brand-primary dark:hover:border-brand-accent hover:text-brand-primary dark:hover:text-brand-accent transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-1"
                     >
-                        Resume
+                        Request CV
                     </a>
                     <a
                         href="#contact"
@@ -134,7 +132,7 @@ export default function Nav() {
 
                 {/* Mobile hamburger */}
                 <button
-                    className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-accent"
+                    className="enhanced-only lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-accent"
                     ref={menuButton}
                     aria-controls="mobile-navigation"
                     onClick={() => setIsOpen(!isOpen)}
@@ -150,6 +148,14 @@ export default function Nav() {
                     </svg>
                 </button>
             </div>
+
+            <details className="fallback-only lg:hidden border-t border-gray-200 dark:border-gray-700 px-6 py-2">
+                <summary className="cursor-pointer py-2 font-semibold">Navigation</summary>
+                <div className="flex flex-wrap gap-2 pb-2">
+                    {navLinks.map(link => <a key={link.href} href={link.href} className="px-3 py-2 underline underline-offset-4">{link.label}</a>)}
+                    <a href="#contact" className="px-3 py-2 underline underline-offset-4">Contact / request CV</a>
+                </div>
+            </details>
 
             {/* Mobile menu */}
             <AnimatePresence>
@@ -184,13 +190,11 @@ export default function Nav() {
                             ))}
                             <div className="h-px bg-gray-100 dark:bg-gray-800 my-2" />
                             <a
-                                href="/Fayaj_Nakib_CV_2026.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href="#contact"
                                 className="px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-center text-gray-700 dark:text-gray-300 hover:border-brand-primary dark:hover:border-brand-accent hover:text-brand-primary dark:hover:text-brand-accent transition-all"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Resume
+                                Request CV
                             </a>
                             <a
                                 href="#contact"

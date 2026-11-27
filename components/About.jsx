@@ -57,8 +57,8 @@ export default function About() {
     return (
         <section id="about" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
             <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                initial={false}
+                whileInView={{ y: [12, 0], opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
             >
@@ -76,8 +76,8 @@ export default function About() {
 
                         {/* Pull quote */}
                         <motion.div
-                            initial={{ x: -16, opacity: 0 }}
-                            whileInView={{ x: 0, opacity: 1 }}
+                            initial={false}
+                            whileInView={{ x: [12, 0], opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1, duration: 0.4 }}
                             className="pl-5 border-l-4 border-brand-accent"
@@ -88,7 +88,7 @@ export default function About() {
                         </motion.div>
 
                         <motion.p
-                            initial={{ opacity: 0 }}
+                            initial={false}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.18, duration: 0.4 }}
@@ -98,7 +98,7 @@ export default function About() {
                         </motion.p>
 
                         <motion.p
-                            initial={{ opacity: 0 }}
+                            initial={false}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.24, duration: 0.4 }}
@@ -109,7 +109,7 @@ export default function About() {
 
                         {/* Values */}
                         <motion.div
-                            initial={{ opacity: 0 }}
+                            initial={false}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3, duration: 0.4 }}
@@ -135,8 +135,8 @@ export default function About() {
                         {facts.map((fact, i) => (
                             <motion.div
                                 key={i}
-                                initial={{ x: 20, opacity: 0 }}
-                                whileInView={{ x: 0, opacity: 1 }}
+                                initial={false}
+                                whileInView={{ x: [12, 0], opacity: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 + i * 0.08, duration: 0.4 }}
                                 className="flex items-start gap-3.5 p-4 bg-white dark:bg-gray-800/70 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"

@@ -9,8 +9,8 @@ export default function SkillsNew() {
 
     const CategoryCard = ({ category, delay }) => (
         <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
+            initial={false}
+            whileInView={{ y: [12, 0], opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay, duration: 0.4 }}
             className="mb-5"
@@ -54,8 +54,8 @@ export default function SkillsNew() {
     return (
         <section id="skills" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
             <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                initial={false}
+                whileInView={{ y: [12, 0], opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
             >

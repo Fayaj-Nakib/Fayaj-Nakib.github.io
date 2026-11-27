@@ -49,8 +49,8 @@ export default function Certifications() {
             {/* ── Certifications ── */}
             <section id="certifications" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
                 <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
+                    initial={false}
+                    whileInView={{ y: [12, 0], opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4 }}
                 >
@@ -69,8 +69,8 @@ export default function Certifications() {
                         {professional.map((cert, idx) => (
                             <motion.div
                                 key={idx}
-                                initial={{ y: 20, opacity: 0 }}
-                                whileInView={{ y: 0, opacity: 1 }}
+                                initial={false}
+                                whileInView={{ y: [12, 0], opacity: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.08, duration: 0.4 }}
                                 className="bg-white dark:bg-gray-800/70 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden"
@@ -195,8 +195,8 @@ export default function Certifications() {
                                 {standalone.map((cert, idx) => (
                                     <motion.div
                                         key={idx}
-                                        initial={{ y: 20, opacity: 0 }}
-                                        whileInView={{ y: 0, opacity: 1 }}
+                                        initial={false}
+                                        whileInView={{ y: [12, 0], opacity: 1 }}
                                         viewport={{ once: true }}
                                         transition={{ delay: idx * 0.06, duration: 0.4 }}
                                         className="group p-4 bg-white dark:bg-gray-800/70 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-250 flex items-start gap-3"
@@ -232,8 +232,8 @@ export default function Certifications() {
             {/* ── Awards ── */}
             <section id="awards" className="max-w-6xl mx-auto px-6 pb-16 md:pb-24">
                 <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
+                    initial={false}
+                    whileInView={{ y: [12, 0], opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4 }}
                 >
@@ -251,8 +251,8 @@ export default function Certifications() {
                         {awards.map((award, idx) => (
                             <motion.div
                                 key={idx}
-                                initial={{ y: 20, opacity: 0 }}
-                                whileInView={{ y: 0, opacity: 1 }}
+                                initial={false}
+                                whileInView={{ y: [12, 0], opacity: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.07, duration: 0.4 }}
                                 className="py-5 border-t border-gray-200 dark:border-gray-700"

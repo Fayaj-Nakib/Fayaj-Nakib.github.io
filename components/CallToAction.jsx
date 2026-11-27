@@ -6,7 +6,7 @@ export default function CallToAction() {
     return (
         <section aria-labelledby="opportunities-heading" className="max-w-6xl mx-auto px-6 pb-14 md:pb-20">
             <motion.div
-                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
+                initial={false} whileInView={{ opacity: 1 }}
                 viewport={{ once: true }} transition={{ duration: 0.3 }}
                 className="border-t border-gray-200 dark:border-gray-700 pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
             >

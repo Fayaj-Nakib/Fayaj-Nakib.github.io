@@ -7,8 +7,8 @@ import projectsData   from '@/data/projects.json'
 import experienceData from '@/data/experience.json'
 
 const fadeUp = (delay = 0) => ({
-    initial: { y: 16, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
+    initial: false,
+    animate: { y: [12, 0], opacity: 1 },
     transition: { delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
 })
 
@@ -78,8 +78,8 @@ export default function Hero({ yearsExperience }) {
             fill: true,
         },
         {
-            href: 'mailto:fayaj.nakib.dev@gmail.com',
-            label: 'Email',
+            href: 'https://www.linkedin.com/in/fayajnakib/',
+            label: 'Contact',
             icon: (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             ),
@@ -142,15 +142,13 @@ export default function Hero({ yearsExperience }) {
                             Get In Touch
                         </a>
                         <a
-                            href="/Fayaj_Nakib_CV_2026.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="#contact"
                             className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-semibold text-sm hover:border-brand-primary dark:hover:border-brand-accent hover:text-brand-primary dark:hover:text-brand-accent transition-all focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-accent focus:ring-offset-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
-                            View CV
+                            Request CV
                         </a>
                         <a
                             href="#projects"
@@ -167,7 +165,7 @@ export default function Hero({ yearsExperience }) {
 
                 {/* Photo follows the introduction in the reading order. */}
                 <motion.figure
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                    initial={false} animate={{ y: [8, 0], opacity: 1 }}
                     transition={{ duration: 0.4, delay: 0.1 }}
                     className="md:col-span-2 md:col-start-4 md:row-start-1 justify-self-center md:self-center"
                 >

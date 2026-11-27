@@ -37,7 +37,7 @@ export default function ThemeToggle() {
             role="switch"
             aria-checked={isDark}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="relative inline-flex items-center w-[52px] h-[26px] rounded-full border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-1 flex-shrink-0"
+            className="enhanced-only relative inline-flex items-center w-[52px] h-[26px] rounded-full border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-1 flex-shrink-0"
         >
             {/* Sliding pill */}
             <span

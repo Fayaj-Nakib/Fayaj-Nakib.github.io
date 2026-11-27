@@ -10,8 +10,8 @@ export default function Projects() {
     return (
         <section id="projects" className="max-w-6xl mx-auto px-6 py-16 md:py-24" aria-labelledby="projects-heading">
             <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                initial={false}
+                whileInView={{ y: [12, 0], opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
             >
@@ -28,8 +28,8 @@ export default function Projects() {
                     {featured.map((p, i) => (
                         <motion.div
                             key={p.title}
-                            initial={{ y: 20, opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
+                            initial={false}
+                            whileInView={{ y: [12, 0], opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1, duration: 0.4 }}
                         >
@@ -50,8 +50,8 @@ export default function Projects() {
                             {other.map((p, i) => (
                                 <motion.div
                                     key={p.title}
-                                    initial={{ y: 20, opacity: 0 }}
-                                    whileInView={{ y: 0, opacity: 1 }}
+                                    initial={false}
+                                    whileInView={{ y: [12, 0], opacity: 1 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1, duration: 0.4 }}
                                 >

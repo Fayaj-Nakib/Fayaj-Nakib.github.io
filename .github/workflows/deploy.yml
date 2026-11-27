@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -35,11 +35,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY }}
-          NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${{ secrets.NEXT_PUBLIC_EMAILJS_SERVICE_ID }}
-          NEXT_PUBLIC_EMAILJS_NOTIFY_TEMPLATE_ID: ${{ secrets.NEXT_PUBLIC_EMAILJS_NOTIFY_TEMPLATE_ID }}
-          NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID: ${{ secrets.NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
