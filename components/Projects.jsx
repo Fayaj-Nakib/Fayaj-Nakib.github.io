@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import ProjectCard from './ProjectCard'
 import FeaturedProject from './FeaturedProject'
 import projectsData from '@/data/projects.json'
+import CaseStudies from './CaseStudies'
 
 export default function Projects() {
     const projects = projectsData.filter(p => p.published !== false)
@@ -38,6 +39,7 @@ export default function Projects() {
                     ))}
                 </div>
 
+                <CaseStudies />
                 {other.length > 0 && (
                     <details className="mt-10 group/other">
                         <summary className="cursor-pointer list-none flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3 w-fit text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-accent transition-colors">

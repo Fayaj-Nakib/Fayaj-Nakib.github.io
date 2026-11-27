@@ -11,20 +11,11 @@ export default function Document() {
           }}
         />
 
-        {/* ── Google Fonts: Geist ── */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
-        {/* ── Favicon ── */}
+        {/* Favicon ── */}
         <link rel="icon" href="/favicon.ico" />
 
-        {/* ── Icon libraries ── */}
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
       </Head>
       <body className="antialiased">
         <Main />

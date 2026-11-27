@@ -1,0 +1,39 @@
+[
+  {
+    "id": "devboard",
+    "title": "DevBoard: boundaries in a multi-tenant application",
+    "status": "Personal engineering project · demo-stage application",
+    "problem": "A project-management application must let teams collaborate without allowing one workspace to read or change another workspace's tasks.",
+    "contribution": "I developed the Laravel API and Next.js application, including workspace and project authorization, workflow jobs and integration handling.",
+    "architecture": "Next.js client → Laravel REST API → PostgreSQL. Workspace membership and project relationships are checked together. Automation and webhook delivery use Laravel job classes; actual background execution depends on the configured queue driver.",
+    "decisions": "A relational workspace–project–task model makes ownership explicit. Shared authorization helpers reduce repeated checks, but every new route still needs isolation tests. Webhook delivery records retain outcomes for troubleshooting; signed payloads let a receiver verify authenticity.",
+    "testing": "The repository contains authentication, task and tenant-isolation tests, with a PostgreSQL-backed PHPUnit workflow. These tests target cross-workspace access and role boundaries. Test counts are intentionally omitted because source inspection is not a fresh test run.",
+    "limitations": "This is a demonstration project, not a claim of commercial readiness. The documented demo configuration executes jobs synchronously, so background-worker reliability is a separate deployment concern. Retry handling also needs careful treatment of receiver failures and duplicate delivery.",
+    "lesson": "Authorization belongs at each data boundary. A queue abstraction alone does not prove asynchronous operation, and integration behavior needs failure-path tests as well as successful requests.",
+    "source": "https://github.com/Fayaj-Nakib/DevBoard_backend"
+  },
+  {
+    "id": "isort",
+    "title": "I-SORT: an undergraduate robotics prototype",
+    "status": "Group thesis · physical prototype · validation incomplete",
+    "problem": "Explore how an IoT-enhanced mobile robot could move and sort products in a warehouse-inspired environment.",
+    "contribution": "As team leader, I contributed to robot programming, physical assembly design and technical decisions, and guided teammates during assembly.",
+    "architecture": "The proposed approach combined robot control, physical product movement and IoT connectivity. The team built a physical prototype capable of moving and dropping products; the complete proposed system was not validated.",
+    "decisions": "Programming and assembly had to be developed together: the physical build constrained the actions software could reliably command. Time and budget limited the scope of integration and evaluation.",
+    "testing": "The prototype demonstrated movement and product dropping. Complete functional testing, repeatable performance evaluation and validation of the proposed autonomous workflow were not completed.",
+    "limitations": "No validated throughput, accuracy or reliability figures are claimed. Swarm coordination and fully autonomous sorting are not presented as implemented or experimentally verified outcomes.",
+    "lesson": "A working physical demonstration is different from a validated research result. Future work would define repeatable test scenarios, quantify movement and drop reliability, and evaluate sensing and coordination incrementally."
+  },
+  {
+    "id": "basha-ledger",
+    "title": "Basha Ledger: consistency in rental accounting",
+    "status": "Local pre-production project · no public service",
+    "problem": "Rental records need to distinguish rent, refundable deposits, expenses and owner settlements without losing the relationship between payments and the records they settle.",
+    "contribution": "My implementation work covers rental-management workflows, relational data modelling and the administrative interface, with particular attention to recording and correcting financial events.",
+    "architecture": "React administrative interface → NestJS API → Prisma and PostgreSQL. Buildings, units, leases and rent periods are related explicitly. Money uses decimal arithmetic and decimal-string API values.",
+    "decisions": "Payment request identifiers help prevent duplicate recording. Serializable transactions protect balance checks from concurrent updates. Corrections use void-and-replacement workflows rather than silently overwriting financial history; that adds workflow complexity but preserves an audit trail.",
+    "testing": "The inspected source includes service and database tests for leases, payments, deposits and workspace access. Local verification is documented, but it does not substitute for operational acceptance or an independent accounting review.",
+    "limitations": "Not approved for real financial records or public deployment. Hosting, recovery, accounting acceptance and operational checks remain prerequisites. No tenant, owner or payment data is published here.",
+    "lesson": "Data integrity depends on transaction boundaries and correction rules as much as on the interface. A locally verified application still needs a separate operational readiness decision."
+  }
+]

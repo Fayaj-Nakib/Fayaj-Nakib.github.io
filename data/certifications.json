@@ -9,21 +9,81 @@
       "pdfPath": "",
       "description": "Covers DevOps, Cloud Native, Containers, CI/CD, TDD/BDD, Application Security, and Monitoring.",
       "courses": [
-        { "title": "Introduction to DevOps", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/RRE22ULY9XPZ" },
-        { "title": "Introduction to Cloud Computing", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/Q5IV2UXLJJLT" },
-        { "title": "Introduction to Agile Development and Scrum", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/3LX9OLPSBNYT" },
-        { "title": "Introduction to Software Engineering", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/408L696CNVTV" },
-        { "title": "Getting Started with Git and GitHub", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/75BRNW1U70KG" },
-        { "title": "Hands-on Introduction to Linux Commands and Shell Scripting", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/1FG1MM93Y2D1" },
-        { "title": "Python for Data Science, AI & Development", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/YXLCBGGC7DP4" },
-        { "title": "Developing AI Applications with Python and Flask", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/ZH6EHLZKFVA7" },
-        { "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/65338TCNIYF2" },
-        { "title": "Application Development using Microservices and Serverless", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/UW2ITMBRHGR1" },
-        { "title": "Introduction to Test and Behavior Driven Development", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/JJ7OZRRRC71B" },
-        { "title": "Continuous Integration and Continuous Delivery (CI/CD)", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/31H4TMOX4P7F" },
-        { "title": "Application Security for Developers and DevOps Professionals", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/1DZ3IUP1ECKU" },
-        { "title": "Monitoring and Observability for Development and DevOps", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/Y2C3HB9ZBJ6T" },
-        { "title": "DevOps Capstone Project", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/TYVWTARRDC9A" }
+        {
+          "title": "Introduction to DevOps",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/RRE22ULY9XPZ"
+        },
+        {
+          "title": "Introduction to Cloud Computing",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/Q5IV2UXLJJLT"
+        },
+        {
+          "title": "Introduction to Agile Development and Scrum",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/3LX9OLPSBNYT"
+        },
+        {
+          "title": "Introduction to Software Engineering",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/408L696CNVTV"
+        },
+        {
+          "title": "Getting Started with Git and GitHub",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/75BRNW1U70KG"
+        },
+        {
+          "title": "Hands-on Introduction to Linux Commands and Shell Scripting",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/1FG1MM93Y2D1"
+        },
+        {
+          "title": "Python for Data Science, AI & Development",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/YXLCBGGC7DP4"
+        },
+        {
+          "title": "Developing AI Applications with Python and Flask",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/ZH6EHLZKFVA7"
+        },
+        {
+          "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/65338TCNIYF2"
+        },
+        {
+          "title": "Application Development using Microservices and Serverless",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/UW2ITMBRHGR1"
+        },
+        {
+          "title": "Introduction to Test and Behavior Driven Development",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/JJ7OZRRRC71B"
+        },
+        {
+          "title": "Continuous Integration and Continuous Delivery (CI/CD)",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/31H4TMOX4P7F"
+        },
+        {
+          "title": "Application Security for Developers and DevOps Professionals",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/1DZ3IUP1ECKU"
+        },
+        {
+          "title": "Monitoring and Observability for Development and DevOps",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/Y2C3HB9ZBJ6T"
+        },
+        {
+          "title": "DevOps Capstone Project",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/TYVWTARRDC9A"
+        }
       ]
     },
     {
@@ -35,15 +95,51 @@
       "pdfPath": "",
       "description": "Hands-on program: Docker, Kubernetes, OpenShift, CI/CD with GitHub Actions & Tekton, TDD, Microservices, and Security.",
       "courses": [
-        { "title": "Introduction to DevOps", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/RRE22ULY9XPZ" },
-        { "title": "Introduction to Agile Development and Scrum", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/3LX9OLPSBNYT" },
-        { "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/65338TCNIYF2" },
-        { "title": "Application Development using Microservices and Serverless", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/UW2ITMBRHGR1" },
-        { "title": "Introduction to Test and Behavior Driven Development", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/JJ7OZRRRC71B" },
-        { "title": "Continuous Integration and Continuous Delivery (CI/CD)", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/31H4TMOX4P7F" },
-        { "title": "Application Security for Developers and DevOps Professionals", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/1DZ3IUP1ECKU" },
-        { "title": "Monitoring and Observability for Development and DevOps", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/Y2C3HB9ZBJ6T" },
-        { "title": "DevOps Capstone Project", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/TYVWTARRDC9A" }
+        {
+          "title": "Introduction to DevOps",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/RRE22ULY9XPZ"
+        },
+        {
+          "title": "Introduction to Agile Development and Scrum",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/3LX9OLPSBNYT"
+        },
+        {
+          "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/65338TCNIYF2"
+        },
+        {
+          "title": "Application Development using Microservices and Serverless",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/UW2ITMBRHGR1"
+        },
+        {
+          "title": "Introduction to Test and Behavior Driven Development",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/JJ7OZRRRC71B"
+        },
+        {
+          "title": "Continuous Integration and Continuous Delivery (CI/CD)",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/31H4TMOX4P7F"
+        },
+        {
+          "title": "Application Security for Developers and DevOps Professionals",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/1DZ3IUP1ECKU"
+        },
+        {
+          "title": "Monitoring and Observability for Development and DevOps",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/Y2C3HB9ZBJ6T"
+        },
+        {
+          "title": "DevOps Capstone Project",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/TYVWTARRDC9A"
+        }
       ]
     },
     {
@@ -55,9 +151,21 @@
       "pdfPath": "",
       "description": "Foundational specialization covering DevOps culture, Cloud Computing essentials, and Agile/Scrum methodology.",
       "courses": [
-        { "title": "Introduction to DevOps", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/RRE22ULY9XPZ" },
-        { "title": "Introduction to Cloud Computing", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/Q5IV2UXLJJLT" },
-        { "title": "Introduction to Agile Development and Scrum", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/3LX9OLPSBNYT" }
+        {
+          "title": "Introduction to DevOps",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/RRE22ULY9XPZ"
+        },
+        {
+          "title": "Introduction to Cloud Computing",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/Q5IV2UXLJJLT"
+        },
+        {
+          "title": "Introduction to Agile Development and Scrum",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/3LX9OLPSBNYT"
+        }
       ]
     },
     {
@@ -69,16 +177,56 @@
       "pdfPath": "",
       "description": "Covers AI fundamentals, Generative AI, Prompt Engineering, Python for AI, Flask, and building GenAI-powered applications.",
       "courses": [
-        { "title": "Introduction to Software Engineering", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/408L696CNVTV" },
-        { "title": "Introduction to Artificial Intelligence (AI)", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/1XCJ6NKR4SGO" },
-        { "title": "Generative AI: Introduction and Applications", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/DEM43KA352WJ" },
-        { "title": "Generative AI: Prompt Engineering Basics", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/YPGGVCVBXKZH" },
-        { "title": "Introduction to HTML, CSS, & JavaScript", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/B8TIFHJRTBGJ" },
-        { "title": "Python for Data Science, AI & Development", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/YXLCBGGC7DP4" },
-        { "title": "Developing AI Applications with Python and Flask", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/ZH6EHLZKFVA7" },
-        { "title": "Building Generative AI-Powered Applications with Python", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/I4ZHLYGU2EB9" },
-        { "title": "Generative AI: Elevate your Software Development Career", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/6POOJ31QESJR" },
-        { "title": "Software Developer Career Guide and Interview Preparation", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/FINGY3QCSUOF" }
+        {
+          "title": "Introduction to Software Engineering",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/408L696CNVTV"
+        },
+        {
+          "title": "Introduction to Artificial Intelligence (AI)",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/1XCJ6NKR4SGO"
+        },
+        {
+          "title": "Generative AI: Introduction and Applications",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/DEM43KA352WJ"
+        },
+        {
+          "title": "Generative AI: Prompt Engineering Basics",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/YPGGVCVBXKZH"
+        },
+        {
+          "title": "Introduction to HTML, CSS, & JavaScript",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/B8TIFHJRTBGJ"
+        },
+        {
+          "title": "Python for Data Science, AI & Development",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/YXLCBGGC7DP4"
+        },
+        {
+          "title": "Developing AI Applications with Python and Flask",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/ZH6EHLZKFVA7"
+        },
+        {
+          "title": "Building Generative AI-Powered Applications with Python",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/I4ZHLYGU2EB9"
+        },
+        {
+          "title": "Generative AI: Elevate your Software Development Career",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/6POOJ31QESJR"
+        },
+        {
+          "title": "Software Developer Career Guide and Interview Preparation",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/FINGY3QCSUOF"
+        }
       ]
     },
     {
@@ -90,17 +238,61 @@
       "pdfPath": "",
       "description": "Covers Python, Django, Flask, Containers, Microservices, CI/CD, Security, and Monitoring for back-end development.",
       "courses": [
-        { "title": "Introduction to Software Engineering", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/408L696CNVTV" },
-        { "title": "Getting Started with Git and GitHub", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/75BRNW1U70KG" },
-        { "title": "Hands-on Introduction to Linux Commands and Shell Scripting", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/1FG1MM93Y2D1" },
-        { "title": "Python for Data Science, AI & Development", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/YXLCBGGC7DP4" },
-        { "title": "Developing AI Applications with Python and Flask", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/ZH6EHLZKFVA7" },
-        { "title": "Django Application Development with SQL and Databases", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/8JC69KIYDBPL" },
-        { "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/65338TCNIYF2" },
-        { "title": "Application Development using Microservices and Serverless", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/UW2ITMBRHGR1" },
-        { "title": "Application Security for Developers and DevOps Professionals", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/1DZ3IUP1ECKU" },
-        { "title": "Monitoring and Observability for Development and DevOps", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/Y2C3HB9ZBJ6T" },
-        { "title": "Back-end Application Development Capstone Project", "pdfPath": "", "verifyUrl": "https://coursera.org/verify/HRFISXWYVCI2" }
+        {
+          "title": "Introduction to Software Engineering",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/408L696CNVTV"
+        },
+        {
+          "title": "Getting Started with Git and GitHub",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/75BRNW1U70KG"
+        },
+        {
+          "title": "Hands-on Introduction to Linux Commands and Shell Scripting",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/1FG1MM93Y2D1"
+        },
+        {
+          "title": "Python for Data Science, AI & Development",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/YXLCBGGC7DP4"
+        },
+        {
+          "title": "Developing AI Applications with Python and Flask",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/ZH6EHLZKFVA7"
+        },
+        {
+          "title": "Django Application Development with SQL and Databases",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/8JC69KIYDBPL"
+        },
+        {
+          "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/65338TCNIYF2"
+        },
+        {
+          "title": "Application Development using Microservices and Serverless",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/UW2ITMBRHGR1"
+        },
+        {
+          "title": "Application Security for Developers and DevOps Professionals",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/1DZ3IUP1ECKU"
+        },
+        {
+          "title": "Monitoring and Observability for Development and DevOps",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/Y2C3HB9ZBJ6T"
+        },
+        {
+          "title": "Back-end Application Development Capstone Project",
+          "pdfPath": "",
+          "verifyUrl": "https://coursera.org/verify/HRFISXWYVCI2"
+        }
       ]
     },
     {
@@ -111,16 +303,6 @@
       "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/BAX7ZV95RF5S",
       "pdfPath": "",
       "description": "",
-      "courses": []
-    },
-    {
-      "title": "IELTS Academic",
-      "badge": "",
-      "issuer": "British Council / IDP Education",
-      "year": "2025",
-      "verifyUrl": "",
-      "pdfPath": "",
-      "description": "Overall Band Score: 6.5",
       "courses": []
     },
     {
@@ -183,16 +365,6 @@
     {
       "title": "ACM ICPC World Finals & BdOSN Volunteer",
       "description": "Volunteered at ACM ICPC World Finals Dhaka (2022) and Ada Lovelace Celebration organised by BdOSN (2022)",
-      "year": "2022"
-    },
-    {
-      "title": "UAP Film & Photography Club — Event Coordinator",
-      "description": "Served as Event Coordinator & Executive, organising club activities and events over two years",
-      "year": "2022–2024"
-    },
-    {
-      "title": "Photography Awards",
-      "description": "Won 1st Prize in Mobile Category (Bangladesh Youth Club) and Champion in UAP Diary Segment",
       "year": "2022"
     }
   ]

@@ -9,7 +9,7 @@ const { chromium } = require(path.join(toolsRoot, 'playwright-core'))
 const axe = fs.readFileSync(path.join(toolsRoot, 'axe-core/axe.min.js'), 'utf8')
 const root = path.resolve('out')
 const evidence = { checkedAt: new Date().toISOString(), exportedHtmlSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'index.html'))).digest('hex'), cases: [], externalRequestsBlocked: process.env.PORTFOLIO_SMOKE_EXTERNAL !== 'allow', emailRequests: 0 }
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.json': 'application/json' }
+const types = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.json': 'application/json' }
 const server = http.createServer((req, res) => {
   let filename = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://local').pathname))
   if (filename === root) filename = path.join(root, 'index.html')
@@ -90,19 +90,26 @@ async function main() {
               assert.equal(await page.locator('form').isVisible(), false)
             }
           }
-          await page.locator('#projects details summary').click()
+          await page.locator('#projects > div > details > summary').click()
           if (interactive) {
             if (width < 1024) await page.getByRole('button', { name: 'Open navigation menu' }).click()
             const toggle = page.getByRole('switch').filter({ visible: true }).first()
             const before = await toggle.getAttribute('aria-checked')
             await toggle.click()
+            await page.waitForFunction(value => [...document.querySelectorAll('[role="switch"]')].filter(el => el.getClientRects().length).every(el => el.getAttribute('aria-checked') !== value), before)
             assert.notEqual(await toggle.getAttribute('aria-checked'), before)
             await toggle.click()
+            await page.waitForFunction(value => [...document.querySelectorAll('[role="switch"]')].filter(el => el.getClientRects().length).every(el => el.getAttribute('aria-checked') === value), before)
             if (width < 1024) await page.keyboard.press('Escape')
             const courses = page.locator('#certifications button[aria-expanded]').first()
             await courses.click()
             await page.waitForFunction(() => document.querySelector('#certifications button[aria-expanded]').getAttribute('aria-expanded') === 'true')
             assert.equal(await courses.getAttribute('aria-expanded'), 'true')
+          }
+          for (const id of ['case-isort', 'case-basha-ledger']) {
+            await page.locator('#' + id + ' summary').focus()
+            await page.keyboard.press('Enter')
+            assert(await page.locator('#' + id).evaluate(el => el.open), 'Native case-study disclosure failed')
           }
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)
           assert.equal(overflow, false, 'Horizontal overflow')
@@ -124,6 +131,14 @@ async function main() {
         }
       }
     }
+    const reflow = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+    const reflowPage = await reflow.newPage()
+    await reflowPage.goto(origin, { waitUntil: 'networkidle' })
+    await reflowPage.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+    assert(await reflowPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), '200% text resizing causes overflow')
+    await checkContent(reflowPage)
+    evidence.textResize200Percent = 'PASS at 1280px; 320px cases separately cover reflow width'
+    await reflow.close()
     assert.equal(evidence.emailRequests, 0)
     evidence.status = 'PASS'
   } finally {

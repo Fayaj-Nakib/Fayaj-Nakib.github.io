@@ -94,7 +94,7 @@ export default function About() {
                             transition={{ delay: 0.18, duration: 0.4 }}
                             className="text-gray-600 dark:text-gray-400 leading-relaxed text-base"
                         >
-                            Working in a small engineering environment gave me substantial ownership of production systems. Maintaining APIs, IoT integrations, and payment workflows taught me to consider reliability, debugging, data consistency, and deployment together. I value collaboration, code reviews, and mentorship, and want to keep growing through diverse teams and projects.
+                            My professional experience is in backend applications, APIs, relational databases and integrations. I work across implementation, testing and deployment, with an emphasis on making behavior understandable and changes maintainable.
                         </motion.p>
 
                         <motion.p
@@ -104,7 +104,7 @@ export default function About() {
                             transition={{ delay: 0.24, duration: 0.4 }}
                             className="text-gray-600 dark:text-gray-400 leading-relaxed text-base"
                         >
-                            Competitive programming strengthened my problem-solving foundation, including four ICPC Asia Preliminary rounds. I look forward to learning from experienced engineers and contributing to a team. Outside engineering, I enjoy photography and have helped coordinate film and photography club events.
+                            Competitive programming and my undergraduate group thesis shaped my approach to problem-solving. I am preparing for further study in Germany while continuing to develop as a software engineer. Architecture, database engineering, platform engineering and SRE are areas I want to deepen, rather than claims of specialist experience.
                         </motion.p>
 
                         {/* Values */}

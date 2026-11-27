@@ -120,14 +120,14 @@ export default function Hero({ yearsExperience }) {
                         Software Engineer
                     </motion.div>
 
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-300">Backend Development · DevOps · Cloud</p>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-300">Backend Engineering / Full-Stack Development / Systems Integration</p>
 
                     {/* Description */}
                     <motion.p
                         {...fadeUp(0.2)}
                         className="text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed max-w-xl"
                     >
-                        I build and maintain production backend systems, APIs, payment workflows, and IoT integrations. My experience spans Laravel, PostgreSQL, Docker, CI/CD, and Linux infrastructure, with full-stack development using React and Next.js.
+                        I develop backend applications and APIs with Laravel and PostgreSQL, and build full-stack interfaces with React and Next.js. My work connects application logic, data consistency, integrations and deployment.
                     </motion.p>
 
                     {/* CTA buttons */}
@@ -172,10 +172,10 @@ export default function Hero({ yearsExperience }) {
                     <div className="p-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm">
                         <div className="relative aspect-[3/4] w-44 md:w-52 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800">
                             {!imageError ? (
-                                <Image src="/profile.jpg" alt="Fayaj Nakib" fill priority unoptimized
+                                <picture><source type="image/webp" srcSet="/profile-208.webp 208w, /profile-416.webp 416w" sizes="(min-width: 768px) 208px, 176px" /><Image src="/profile-416.webp" alt="Fayaj Nakib" fill priority unoptimized
                                     sizes="(max-width: 767px) 176px, 208px"
                                     className="object-cover object-center"
-                                    onError={() => setImageError(true)} />
+                                    onError={() => setImageError(true)} /></picture>
                             ) : (
                                 <div className="h-full flex items-center justify-center text-white font-bold text-4xl bg-brand-primary">FN</div>
                             )}

@@ -1,7 +1,7 @@
 [
   {
     "title": "DevBoard — Multi-Tenant Project Management SaaS",
-    "desc": "A multi-tenant project management platform featuring workspace- and project-level role-based access control, asynchronous workflow automation, and real-time updates. Built secure HMAC-SHA256 signed webhooks with retry handling and GitHub integration. Includes 51 cross-tenant isolation tests, 76 automated CI tests, and Docker-based deployment workflows.",
+    "desc": "A personal project-management application exploring workspace isolation, role-based authorization and integrations. Includes Laravel job classes, signed webhook dispatch and a PostgreSQL-backed test workflow.",
     "tags": [
       "Laravel",
       "Next.js",
@@ -14,19 +14,19 @@
     "year": "2026",
     "section": "featured",
     "live": "https://dev-board-frontend.vercel.app",
-    "summary": "A multi-tenant project management platform with workspace- and project-level access control, real-time updates, GitHub integration, and Docker-based deployment workflows.",
+    "summary": "A personal project-management application exploring workspace isolation, role-based authorization and integrations. Includes Laravel job classes, signed webhook dispatch and a PostgreSQL-backed test workflow.",
     "highlights": [
       {
-        "value": "51",
-        "label": "Cross-tenant isolation tests"
+        "value": "Workspace boundaries",
+        "label": "Relationship and role checks at project access points"
       },
       {
-        "value": "76",
-        "label": "Automated CI tests"
+        "value": "Integration handling",
+        "label": "Signed webhooks, delivery records and job classes"
       },
       {
-        "value": "HMAC-SHA256",
-        "label": "Signed webhooks with retries and asynchronous workflow automation"
+        "value": "Demo-stage",
+        "label": "Implementation and limitations documented in the case study below"
       }
     ]
   },
@@ -43,13 +43,12 @@
     "section": "other"
   },
   {
-    "title": "I-SORT — Autonomous Product Sorting Robot",
-    "desc": "An IoT-enabled autonomous sorting robot designed for e-commerce warehouse operations. Worked on automated product classification and sorting workflows, combining embedded systems, Python, and hardware integration to explore warehouse automation and product tracking.",
+    "title": "I-SORT - Undergraduate Robotics Prototype",
+    "desc": "Group thesis exploring an IoT-enhanced sorting robot. As team leader, I contributed to robot programming and assembly decisions. The physical prototype moved and dropped products; complete testing and validation were not completed.",
     "tags": [
-      "IoT",
-      "Python",
+      "Robotics",
       "Embedded Systems",
-      "Research"
+      "Group Thesis"
     ],
     "github": "",
     "year": "2024",
@@ -66,7 +65,8 @@
     ],
     "github": "https://github.com/Apurba0012/multiple_disease_prediction_webapp",
     "year": "2023",
-    "section": "other"
+    "section": "other",
+    "published": false
   },
   {
     "title": "Car Dealer — Inventory & Sales Management",
@@ -80,7 +80,8 @@
     ],
     "github": "https://github.com/sanjanaoythi/car_dealer",
     "year": "2023",
-    "section": "other"
+    "section": "other",
+    "published": false
   },
   {
     "title": "Personal Portfolio — Next.js Website",
@@ -108,5 +109,28 @@
     "github": "",
     "year": "2026",
     "published": false
+  },
+  {
+    "title": "Basha Ledger - Rental Accounting",
+    "desc": "Local pre-production rental-management application using NestJS, Prisma, PostgreSQL and React. Focuses on decimal arithmetic, payment recording and correction workflows. Not approved for real financial records or deployment.",
+    "tags": [
+      "NestJS",
+      "PostgreSQL",
+      "React"
+    ],
+    "github": "",
+    "year": "2026",
+    "section": "other"
+  },
+  {
+    "title": "FulfillFlow - Backend Learning",
+    "desc": "Ongoing PHP foundation exercises: CLI scripts, types and an encapsulated product model. A learning project, not an implemented fulfillment platform or commercial service.",
+    "tags": [
+      "PHP",
+      "Learning"
+    ],
+    "github": "",
+    "year": "2026",
+    "section": "other"
   }
 ]

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Geist;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* Tell Tailwind v4 to use the .dark class for dark: variants */
 @custom-variant dark (&:where(.dark, .dark *));
 
