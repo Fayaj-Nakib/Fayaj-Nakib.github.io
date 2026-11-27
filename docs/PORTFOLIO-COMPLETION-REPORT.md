@@ -6,7 +6,7 @@ English-language professional portfolio focused on current software engineering 
 
 The existing portfolio now distinguishes demonstrated professional practice, project implementation, learning and future interests. It retains Next.js Pages Router, static export, Tailwind CSS, Framer Motion, GitHub Pages, the custom domain and existing privacy safeguards. No backend, database, CMS, analytics or production dependency was added. The contact form uses the existing EmailJS service. DNS and hosting settings were not changed.
 
-Professional positioning is Software Engineer, spanning backend, full-stack development and systems integration. Experience descriptions remove unsupported operational metrics and detailed employer locations. Skills are shorter and grouped by evidence level. The existing visual identity is preserved.
+Professional positioning is Software Engineer, spanning backend, full-stack development and systems integration. Experience descriptions remove unsupported operational metrics and detailed employer locations. Skills use conventional technical categories with concise project and training labels. The existing visual identity is preserved.
 
 ## Content completed
 
@@ -51,7 +51,7 @@ Historical exposure remains an owner-only remediation task. A targeted isolated 
 
 Deleting current files does not remove historical commits, forks, clones or caches. Further cleanup requires separately authorized coordination and potentially GitHub assistance, following [GitHub's sensitive-data removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
-The site discloses GitHub hosting, browser theme storage and external link processing. GitHub receives connection information under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). No analytics or third-party font request remains. Contact submissions use EmailJS and the connected email provider; this processing is disclosed beside the form. No legal-compliance certification is claimed.
+The site discloses GitHub hosting, browser theme storage and external link processing. GitHub receives connection information under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). No analytics or third-party font request remains. Contact submissions use EmailJS and the connected email provider; this processing is described on the linked Privacy Policy page. No legal-compliance certification is claimed.
 
 ## Verification
 
@@ -60,7 +60,7 @@ The site discloses GitHub hosting, browser theme storage and external link proce
 | Clean install, dependency audit, lint, production build | PASS |
 | Export privacy guard, internal fragments and assets | PASS |
 | Canonical, Open Graph, Twitter, Person and WebSite metadata | PASS |
-| Single-URL sitemap, robots declaration, noindex 404 | PASS |
+| Sitemap, robots declaration, noindex 404 | PASS |
 | Existing browser matrix | PASS: 18/18 |
 | Axe WCAG-tagged scans | PASS: 6/6, zero detected violations |
 | Light/dark, 320–1440px, keyboard, reduced motion | PASS within browser matrix |

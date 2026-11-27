@@ -13,6 +13,7 @@ const types = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'applicat
 const server = http.createServer((req, res) => {
   let filename = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://local').pathname))
   if (filename === root) filename = path.join(root, 'index.html')
+  if (!fs.existsSync(filename) && fs.existsSync(filename + '.html')) filename += '.html'
   if (!filename.startsWith(root + path.sep)) { res.writeHead(403); return res.end() }
   if (!fs.existsSync(filename) || !fs.statSync(filename).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end(fs.readFileSync(path.join(root, '404.html')))
@@ -145,6 +146,7 @@ async function main() {
     evidence.textResize200Percent = 'PASS at 1280px; 320px cases separately cover reflow width'
     await reflow.close()
     await checkContact(browser, origin)
+    await checkRefinements(browser, origin)
     assert.equal(evidence.emailRequests, 0)
     evidence.status = 'PASS'
   } finally {
@@ -231,6 +233,47 @@ async function checkContact(browser, origin) {
   } finally {
     await context.close()
   }
+}
+
+async function checkRefinements(browser, origin) {
+  const results = []
+  for (const [width, theme, javaScriptEnabled] of [[375, 'light', true], [768, 'light', true], [1440, 'dark', true], [375, 'dark', false]]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, javaScriptEnabled })
+    const page = await context.newPage()
+    await context.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort())
+    try {
+      await page.goto(origin, { waitUntil: 'networkidle' })
+      assert.equal(await page.locator('#skills h3').count(), 6)
+      const columns = await page.locator('#skills > div.grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+      assert.equal(columns, width >= 1024 ? 3 : width >= 768 ? 2 : 1)
+      assert.equal(await page.locator('footer a').count(), 3)
+      assert(await page.locator('footer').innerText().then(text => text.includes(String(new Date().getUTCFullYear()))))
+      for (const id of ['name', 'email', 'subject', 'message']) assert(await page.locator('#contact-' + id).getAttribute('placeholder'))
+      if (process.env.PORTFOLIO_SMOKE_SCREENSHOTS && width !== 768) {
+        const dir = process.env.PORTFOLIO_SMOKE_SCREENSHOTS
+        fs.mkdirSync(dir, { recursive: true })
+        for (const section of ['skills', 'contact']) await page.locator('#' + section).screenshot({ path: path.join(dir, `${section}-${width}-${theme}.png`) })
+      }
+      await page.locator('footer a[href="/privacy"]').click()
+      await page.getByRole('heading', { name: 'Privacy Policy', exact: true }).waitFor()
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://fayajnakib.com/privacy')
+      assert(!(await page.title()).includes('Page not found'))
+      assert(await page.locator('main').isVisible())
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)
+      let violations = []
+      if (javaScriptEnabled) {
+        await page.addScriptTag({ content: axe })
+        violations = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } })).violations.map(v => v.id))
+        assert.deepEqual(violations, [])
+      }
+      await page.getByRole('link', { name: '← Portfolio' }).click()
+      await page.locator('#contact').waitFor()
+      results.push({ width, theme, javaScriptEnabled, columns, privacy: 'PASS', accessibilityScanned: javaScriptEnabled, violations })
+    } finally {
+      await context.close()
+    }
+  }
+  evidence.refinements = results
 }
 
 async function checkContent(page) {

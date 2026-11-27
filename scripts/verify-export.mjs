@@ -41,7 +41,8 @@ for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
   assert(ids.has(target), `Missing fragment target: ${target}`)
 }
 for (const [, asset] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
-  assert(fs.existsSync(path.join('out', decodeURIComponent(asset).replaceAll('&amp;', '&'))), 'Missing local homepage asset')
+  const target = path.join('out', decodeURIComponent(asset).replaceAll('&amp;', '&'))
+  assert(fs.existsSync(target) || fs.existsSync(target + '.html'), 'Missing local homepage asset')
 }
 const certificates = JSON.parse(fs.readFileSync('data/certifications.json', 'utf8'))
 function check(value) {
@@ -59,7 +60,7 @@ assert(/<meta[^>]*name="robots"[^>]*content="noindex, follow"/.test(notFound), '
 assert(!notFound.includes('rel="canonical"'), '404 must not canonicalize to the homepage')
 assert(fs.readFileSync('out/robots.txt', 'utf8').includes('Sitemap: https://fayajnakib.com/sitemap.xml'), 'Missing sitemap declaration')
 const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8')
-assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]), ['https://fayajnakib.com/'], 'Unexpected sitemap URLs')
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]), ['https://fayajnakib.com/', 'https://fayajnakib.com/privacy'], 'Unexpected sitemap URLs')
 assert(html.includes('/profile-208.webp') && html.includes('/profile-416.webp'), 'Missing responsive portrait sources')
 
 const prohibitedPublicContent = /\bGerman(?:y)?\b|Werkstudent|Winter Semester|2027\/28|relocation|Master['’]?s applications|work (?:authorization|eligibility)|admission eligibility|German language/i
@@ -70,4 +71,10 @@ assert(!html.includes('IELTS Academic') && !html.includes('Language qualificatio
 const contact = JSON.parse(fs.readFileSync('data/contact.json', 'utf8'))
 assert.deepEqual(Object.keys(contact).sort(), ['publicKey', 'serviceId', 'templateId'])
 assert(Object.values(contact).every(value => typeof value === 'string' && /^[-\w]+$/.test(value)), 'Invalid browser-public contact configuration')
+
+const privacy = fs.readFileSync('out/privacy.html', 'utf8')
+assert(privacy.includes('href="https://fayajnakib.com/privacy"'), 'Missing privacy canonical')
+assert(privacy.includes('Privacy Policy') && privacy.includes('EmailJS') && privacy.includes('GitHub Pages'), 'Missing privacy disclosure')
+assert(!privacy.includes('noindex, follow'), 'Privacy page must remain indexable')
+assert(html.includes('href="/privacy"'), 'Missing privacy link')
 console.log('PASS: export privacy, public positioning, contact configuration, assets, links and metadata')

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import contact from '@/data/contact.json'
 
@@ -66,20 +67,20 @@ export default function Contact() {
         <section id="contact" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
             <span className="section-label">08 / Contact</span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Get In Touch<span className="text-brand-accent">.</span></h2>
-            <p className="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl">For software engineering opportunities in Bangladesh, international or remote roles, or to request a CV, send a message or contact me on LinkedIn. Please include the role or project you have in mind. CVs are shared privately.</p>
+            <p className="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl">Have a project or question in mind? Let’s talk.</p>
             <div className="flex flex-wrap gap-6 mt-4">
                 <a href="https://www.linkedin.com/in/fayajnakib/" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-brand-primary dark:text-brand-accent underline underline-offset-4">Contact on LinkedIn</a>
                 <a href="https://github.com/Fayaj-Nakib" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-brand-primary dark:text-brand-accent underline underline-offset-4">GitHub</a>
             </div>
-            <form onSubmit={submit} method="post" aria-label="Contact form" aria-describedby="contact-privacy" className="mt-6 max-w-2xl">
-                <fieldset disabled={!ready || status === 'sending'} className="space-y-4">
+            <form onSubmit={submit} method="post" aria-label="Contact form" aria-describedby="contact-privacy" className="mt-8 max-w-2xl rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 p-5 sm:p-8">
+                <fieldset disabled={!ready || status === 'sending'} className="space-y-5">
                     <legend className="sr-only">Send a message. All fields are required.</legend>
                     <div className="grid sm:grid-cols-2 gap-4">
-                        <label htmlFor="contact-name" className="block text-sm font-medium text-gray-900 dark:text-white">Name (required)<input id="contact-name" name="name" autoComplete="name" maxLength={100} required className={inputClass} /></label>
-                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-900 dark:text-white">Email (required)<input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required className={inputClass} /></label>
+                        <label htmlFor="contact-name" className="block text-sm font-medium text-gray-900 dark:text-white">Name (required)<input id="contact-name" name="name" placeholder="Your name" autoComplete="name" maxLength={100} required className={inputClass} /></label>
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-900 dark:text-white">Email (required)<input id="contact-email" name="email" placeholder="you@example.com" type="email" autoComplete="email" maxLength={254} required className={inputClass} /></label>
                     </div>
-                    <label htmlFor="contact-subject" className="block text-sm font-medium text-gray-900 dark:text-white">Subject (required)<input id="contact-subject" name="subject" maxLength={200} required className={inputClass} /></label>
-                    <label htmlFor="contact-message" className="block text-sm font-medium text-gray-900 dark:text-white">Message (required)<textarea id="contact-message" name="message" rows={6} maxLength={5000} required className={inputClass} /></label>
+                    <label htmlFor="contact-subject" className="block text-sm font-medium text-gray-900 dark:text-white">Subject (required)<input id="contact-subject" name="subject" placeholder="What would you like to discuss?" maxLength={200} required className={inputClass} /></label>
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-gray-900 dark:text-white">Message (required)<textarea id="contact-message" name="message" placeholder="Tell me a little about your project or question." rows={6} maxLength={5000} required className={inputClass} /></label>
                     <div className="hidden" aria-hidden="true"><label htmlFor="contact-website">Leave this blank<input id="contact-website" name="website" tabIndex={-1} autoComplete="off" /></label></div>
                     <button type="submit" className="min-h-11 rounded-xl bg-brand-primary dark:bg-brand-accent px-6 py-3 font-semibold text-white dark:text-gray-950 disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Send message'}</button>
                 </fieldset>
@@ -87,8 +88,7 @@ export default function Contact() {
                 <p role="status" aria-live="polite" className="mt-3 text-sm text-gray-700 dark:text-gray-200">{status === 'sending' ? 'Sending your message…' : status === 'success' ? 'Your message has been submitted. Thank you for getting in touch.' : ''}</p>
                 {status === 'error' && <p role="alert" className="mt-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
             </form>
-            <p id="contact-privacy" className="mt-4 text-sm text-gray-600 dark:text-gray-300 max-w-2xl">When you submit this form, your name, email, subject and message are sent through EmailJS and the connected email provider so I can respond to your enquiry. EmailJS also receives connection information for delivery and abuse prevention. Please do not send passwords, identity documents or other sensitive records. No automatic reply is sent. Read the <a href="https://www.emailjs.com/legal/privacy-policy/" className="underline underline-offset-4">EmailJS privacy policy</a>.</p>
-            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">This static site is hosted on GitHub Pages, which receives connection information when serving pages. Fonts and images are served locally; there is no analytics. Your theme preference is stored in your browser. LinkedIn handles messages under its own privacy policy and may require an account. External links open services governed by their own privacy policies.</p>
+            <p id="contact-privacy" className="mt-4 text-sm text-gray-600 dark:text-gray-300 max-w-2xl">Your message is processed by EmailJS to help me respond. <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link></p>
         </section>
     )
 }

@@ -17,7 +17,7 @@ npm run build
 
 Next.js Pages Router exports a static site to `out/`. Tailwind CSS and Framer Motion retain the existing visual design. Essential content and native case-study disclosures work without JavaScript. No backend, analytics or production testing dependencies are required. Request CV leads to the contact section, with an EmailJS form and LinkedIn contact.
 
-`npm run build` automatically runs the export guard: private-file exclusion, PDF signatures, internal fragments/assets, canonical metadata, sitemap and robots checks. GitHub Actions runs installation, dependency audit, lint and guarded build before deploying only `out/`.
+`npm run build` automatically runs the export guard: private-file exclusion, PDF signatures, internal fragments/assets, canonical metadata, sitemap and robots checks. The dedicated `/privacy` page describes hosting, contact processing and browser storage. GitHub Actions runs installation, dependency audit, lint and guarded build before deploying only `out/`.
 
 ## Content and assets
 
@@ -36,7 +36,7 @@ $env:PORTFOLIO_SMOKE_OUTPUT = '.private/completion/browser-results.json'
 node docs/portfolio-audit/batch-1-browser-smoke.cjs
 ```
 
-Run after building. The runner tests 18 viewport/theme/script scenarios, six axe scans, 200% text resizing and mocked contact scenarios. Set `PORTFOLIO_SMOKE_CONTACT_ONLY=1` to rerun only contact checks against an unchanged build. To test production, set `PORTFOLIO_SMOKE_ORIGIN=https://fayajnakib.com` and `PORTFOLIO_SMOKE_EXTERNAL=allow`. Contact submissions are intercepted and mocked; no real messages are sent. Results belong in ignored storage. Automated checks supplement manual review; they are not a WCAG certification.
+Run after building. The runner tests 18 viewport/theme/script scenarios, six homepage axe scans, 200% text resizing, mocked contact scenarios and four focused skills/footer/privacy checks (including three privacy-page axe scans). Set `PORTFOLIO_SMOKE_CONTACT_ONLY=1` to rerun only contact checks against an unchanged build. To test production, set `PORTFOLIO_SMOKE_ORIGIN=https://fayajnakib.com` and `PORTFOLIO_SMOKE_EXTERNAL=allow`. Contact submissions are intercepted and mocked; no real messages are sent. Results belong in ignored storage. Automated checks supplement manual review; they are not a WCAG certification.
 
 See [the completion report](docs/PORTFOLIO-COMPLETION-REPORT.md) for results, limitations and routine maintenance.
 

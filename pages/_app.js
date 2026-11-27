@@ -7,6 +7,7 @@ import site from '@/data/site.json'
 export default function App({ Component, pageProps }) {
   const { pathname } = useRouter()
   const home = pathname === '/'
+  const privacy = pathname === '/privacy'
   useEffect(() => {
     document.documentElement.classList.add('portfolio-enhanced')
     return () => document.documentElement.classList.remove('portfolio-enhanced')
@@ -22,8 +23,8 @@ export default function App({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <title>{home ? site.title : 'Page not found | ' + site.name}</title>
-        <meta name="description" content={home ? site.description : 'This page is unavailable. Return to the portfolio homepage.'} />
+        <title>{home ? site.title : privacy ? 'Privacy Policy | ' + site.name : 'Page not found | ' + site.name}</title>
+        <meta name="description" content={home ? site.description : privacy ? 'How this portfolio handles contact messages, hosting information and browser preferences.' : 'This page is unavailable. Return to the portfolio homepage.'} />
         <meta name="theme-color" content="#064E3B" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {home ? <>
@@ -41,7 +42,7 @@ export default function App({ Component, pageProps }) {
           <meta name="twitter:image:alt" content={site.name} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.title, url: site.url, inLanguage: 'en', publisher: { '@id': site.url + '#person' } }) }} />
-        </> : <meta name="robots" content="noindex, follow" />}
+        </> : privacy ? <link rel="canonical" href={site.url + 'privacy'} /> : <meta name="robots" content="noindex, follow" />}
       </Head>
       <MotionConfig reducedMotion="user"><Component {...pageProps} /></MotionConfig>
     </>

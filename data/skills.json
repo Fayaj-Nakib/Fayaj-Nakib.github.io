@@ -1,44 +1,168 @@
 [
   {
-    "title": "Professional practice",
+    "title": "Programming Languages",
+    "icon": "code",
     "skills": [
-      "Laravel / PHP",
-      "REST APIs",
-      "PostgreSQL / SQL",
-      "Authorization",
-      "IoT / systems integration",
-      "Linux / Nginx"
+      {
+        "name": "PHP"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "TypeScript"
+      },
+      {
+        "name": "SQL"
+      },
+      {
+        "name": "Python",
+        "note": "Developing"
+      }
     ]
   },
   {
-    "title": "Application and project work",
+    "title": "Backend Development",
+    "icon": "server",
     "skills": [
-      "React / Next.js",
-      "JavaScript / TypeScript",
-      "Docker",
-      "CI/CD / GitHub Actions",
-      "Automated testing",
-      "Git"
+      {
+        "name": "Laravel"
+      },
+      {
+        "name": "REST APIs"
+      },
+      {
+        "name": "Sanctum / authorization"
+      },
+      {
+        "name": "Queues & webhooks"
+      },
+      {
+        "name": "IoT & systems integration"
+      },
+      {
+        "name": "Multi-tenant applications"
+      },
+      {
+        "name": "NestJS",
+        "note": "Project work"
+      },
+      {
+        "name": "OOP / SOLID"
+      }
     ]
   },
   {
-    "title": "Developing through projects",
+    "title": "Frontend Development",
+    "icon": "layout",
     "skills": [
-      "NestJS / Prisma",
-      "Financial data consistency",
-      "Multi-tenant systems",
-      "Asynchronous workflows",
-      "Python",
-      "Robotics integration"
+      {
+        "name": "React"
+      },
+      {
+        "name": "Next.js"
+      },
+      {
+        "name": "HTML / CSS"
+      },
+      {
+        "name": "Tailwind CSS"
+      },
+      {
+        "name": "Responsive interfaces"
+      }
     ]
   },
   {
-    "title": "Future technical interests",
+    "title": "Database Systems",
+    "icon": "database",
     "skills": [
-      "Software architecture",
-      "Database engineering",
-      "Cloud / platform engineering",
-      "Site reliability engineering"
+      {
+        "name": "PostgreSQL"
+      },
+      {
+        "name": "MySQL"
+      },
+      {
+        "name": "Redis"
+      },
+      {
+        "name": "PostGIS"
+      },
+      {
+        "name": "Tile38"
+      },
+      {
+        "name": "Firebase"
+      },
+      {
+        "name": "Prisma",
+        "note": "Project work"
+      },
+      {
+        "name": "Relational modelling"
+      },
+      {
+        "name": "Transactions & data integrity"
+      }
+    ]
+  },
+  {
+    "title": "DevOps & Infrastructure",
+    "icon": "terminal",
+    "skills": [
+      {
+        "name": "Linux / VPS"
+      },
+      {
+        "name": "Nginx"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "GitHub Actions / CI/CD"
+      },
+      {
+        "name": "HTTPS / production deployment"
+      },
+      {
+        "name": "Monitoring & observability",
+        "note": "Training"
+      }
+    ]
+  },
+  {
+    "title": "Engineering Practices",
+    "icon": "check",
+    "skills": [
+      {
+        "name": "Git"
+      },
+      {
+        "name": "Automated testing / PHPUnit"
+      },
+      {
+        "name": "Application security"
+      },
+      {
+        "name": "Debugging & problem-solving"
+      },
+      {
+        "name": "Team collaboration"
+      },
+      {
+        "name": "Agile / Scrum",
+        "note": "Training"
+      },
+      {
+        "name": "TDD / BDD",
+        "note": "Training"
+      },
+      {
+        "name": "Robotics integration",
+        "note": "Prototype"
+      }
     ]
   }
 ]
