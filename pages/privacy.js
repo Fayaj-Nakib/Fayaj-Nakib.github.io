@@ -23,7 +23,7 @@ export default function Privacy({ buildYear }) {
                     <h2 id="messages-heading" className="text-xl font-semibold text-gray-900 dark:text-white">Contact messages</h2>
                     <p>When you submit the contact form, your name, email address, subject and message are sent through EmailJS to the connected email provider and my inbox. I use these details to read and respond to your enquiry. The form does not send automatic replies.</p>
                     <p>EmailJS processes request information for delivery and abuse prevention, and may retain request history and metadata according to its settings and policies. Its processing facilities are in the United States. Read the <a href="https://www.emailjs.com/legal/privacy-policy/" className={linkClass}>EmailJS Privacy Policy</a>.</p>
-                    <p>Messages and replies may remain in the email service’s mailbox, history or backups under that service’s settings. There is no single automatic deletion period configured by this website. Please do not submit passwords, identity documents or other sensitive records.</p>
+                    <p>Messages and replies may remain in the email service’s mailbox, history or backups under that service’s settings. Please do not submit passwords, identity documents or other sensitive records.</p>
                 </section>
                 <section className="mt-8 space-y-3" aria-labelledby="storage-heading">
                     <h2 id="storage-heading" className="text-xl font-semibold text-gray-900 dark:text-white">Browser storage</h2>

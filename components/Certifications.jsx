@@ -46,6 +46,46 @@ export default function Certifications() {
 
     return (
         <>
+            {/* ── Awards ── */}
+            <section id="awards" className="max-w-6xl mx-auto px-6 pt-16 md:pt-24">
+                <motion.div
+                    initial={false}
+                    whileInView={{ y: [12, 0], opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4 }}
+                >
+                    <div className="mb-10">
+                        <span className="section-label">06 &nbsp;·&nbsp; Achievements</span>
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+                            Honors &amp; Achievements<span className="text-brand-accent">.</span>
+                        </h2>
+                        <p className="mt-3 text-gray-500 dark:text-gray-400 text-base max-w-2xl">
+                            Academic recognition, competitive programming and community contributions.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-0">
+                        {awards.map((award, idx) => (
+                            <motion.div
+                                key={idx}
+                                initial={false}
+                                whileInView={{ y: [12, 0], opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.07, duration: 0.4 }}
+                                className="py-5 border-t border-gray-200 dark:border-gray-700"
+                            >
+                                <h3 className="font-bold text-base text-gray-900 dark:text-white mb-1.5">{award.title}</h3>
+                                <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-3">{award.description}</div>
+                                <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full border border-gray-200 dark:border-gray-700">
+                                    {award.year}
+                                </span>
+                                {award.eventUrl && <a href={award.eventUrl} className="ml-3 text-xs underline underline-offset-4 text-brand-primary dark:text-brand-accent">Official event archive</a>}
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
+            </section>
+
             {/* ── Certifications ── */}
             <section id="certifications" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
                 <motion.div
@@ -55,7 +95,7 @@ export default function Certifications() {
                     transition={{ duration: 0.4 }}
                 >
                     <div className="mb-12">
-                        <span className="section-label">06 &nbsp;·&nbsp; Certifications</span>
+                        <span className="section-label">07 &nbsp;·&nbsp; Certifications</span>
                         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
                             Certifications<span className="text-brand-accent">.</span>
                         </h2>
@@ -229,44 +269,6 @@ export default function Certifications() {
                 </motion.div>
             </section>
 
-            {/* ── Awards ── */}
-            <section id="awards" className="max-w-6xl mx-auto px-6 pb-16 md:pb-24">
-                <motion.div
-                    initial={false}
-                    whileInView={{ y: [12, 0], opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <div className="mb-10">
-                        <span className="section-label">07 &nbsp;·&nbsp; Awards</span>
-                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-                            Honors &amp; Awards<span className="text-brand-accent">.</span>
-                        </h2>
-                        <p className="mt-3 text-gray-500 dark:text-gray-400 text-base max-w-2xl">
-                            Recognition received for academic excellence and extracurricular achievements.
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-0">
-                        {awards.map((award, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={false}
-                                whileInView={{ y: [12, 0], opacity: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: idx * 0.07, duration: 0.4 }}
-                                className="py-5 border-t border-gray-200 dark:border-gray-700"
-                            >
-                                <div className="font-bold text-sm text-gray-900 dark:text-white mb-1.5">{award.title}</div>
-                                <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-3">{award.description}</div>
-                                <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full border border-gray-200 dark:border-gray-700">
-                                    {award.year}
-                                </span>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-            </section>
         </>
     )
 }

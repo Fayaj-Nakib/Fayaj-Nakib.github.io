@@ -244,6 +244,12 @@ async function checkRefinements(browser, origin) {
     try {
       await page.goto(origin, { waitUntil: 'networkidle' })
       assert.equal(await page.locator('#skills h3').count(), 6)
+      assert.equal(await page.locator('#awards h3').count(), 6)
+      assert.ok(await page.locator('#awards').evaluate(el => !!(el.compareDocumentPosition(document.querySelector('#certifications')) & Node.DOCUMENT_POSITION_FOLLOWING)))
+      await page.locator('#awards').getByRole('heading', { name: "Vice Chancellor's Award", exact: true }).waitFor()
+      assert.match(await page.locator('#awards').innerText(), /Fall 2022/)
+      assert.match(await page.locator('#awards').innerText(), /World Finals — Volunteer/)
+      assert.doesNotMatch(await page.locator('body').innerText(), /4× ICPC|Four consecutive/)
       const columns = await page.locator('#skills > div.grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
       assert.equal(columns, width >= 1024 ? 3 : width >= 768 ? 2 : 1)
       assert.equal(await page.locator('footer a').count(), 3)
