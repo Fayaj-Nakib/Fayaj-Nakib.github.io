@@ -78,8 +78,8 @@ export default function Hero({ yearsExperience }) {
             fill: true,
         },
         {
-            href: 'https://www.linkedin.com/in/fayajnakib/',
-            label: 'Contact',
+            href: '#contact',
+            label: 'Email — contact form',
             icon: (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             ),
@@ -203,9 +203,10 @@ export default function Hero({ yearsExperience }) {
                             <a
                                 key={s.label}
                                 href={s.href}
-                                target={s.href.startsWith('mailto') ? undefined : '_blank'}
-                                rel={s.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                                target={s.href.startsWith('#') ? undefined : '_blank'}
+                                rel={s.href.startsWith('#') ? undefined : 'noopener noreferrer'}
                                 aria-label={s.label}
+                                title={s.label}
                                 className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-brand-primary dark:hover:border-brand-accent hover:text-brand-primary dark:hover:text-brand-accent transition-all"
                             >
                                 <svg className="w-4 h-4" fill={s.fill ? 'currentColor' : 'none'} stroke={s.fill ? 'none' : 'currentColor'} viewBox="0 0 24 24">

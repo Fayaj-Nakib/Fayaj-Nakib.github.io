@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import CertificatePreview from './CertificatePreview'
+import approvedPreviews from '@/data/approvedCertificatePreviews.json'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import certificationsData from '@/data/certifications.json'
@@ -79,6 +81,7 @@ export default function Certifications() {
                                 <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full border border-gray-200 dark:border-gray-700">
                                     {award.year}
                                 </span>
+                                <CertificatePreview title={award.title} previews={approvedPreviews[award.title]} />
                                 {award.eventUrl && <a href={award.eventUrl} className="ml-3 text-xs underline underline-offset-4 text-brand-primary dark:text-brand-accent">Official event archive</a>}
                             </motion.div>
                         ))}

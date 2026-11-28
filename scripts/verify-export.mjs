@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 
 // Fail the build if withheld originals accidentally re-enter public distribution.
 assert.equal(execFileSync('git', ['ls-files', '--', '.private'], { encoding: 'utf8' }).trim(), '', 'Private backups must not be tracked')
@@ -51,6 +52,28 @@ function check(value) {
   } else if (value && typeof value === 'object') Object.values(value).forEach(check)
 }
 check(certificates)
+// Populate only after explicit owner approval of the exact redacted image bytes.
+const approvedPreviews = JSON.parse(fs.readFileSync('data/approvedCertificatePreviews.json', 'utf8'))
+const previewPaths = new Set()
+for (const [title, previews] of Object.entries(approvedPreviews)) {
+  assert(certificates.awards.some(award => award.title === title), 'Unknown preview achievement')
+  for (const preview of previews) {
+    assert(/^\/certificates\/[a-z0-9-]+\.webp$/.test(preview.src), 'Invalid certificate preview path')
+    assert(preview.alt && preview.label && preview.width > 0 && preview.height > 0, 'Missing accessible preview information')
+    previewPaths.add(preview.src)
+    for (const dir of ['public', 'out']) {
+      const bytes = fs.readFileSync(path.join(dir, preview.src))
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), preview.sha256, 'Certificate preview differs from approved bytes')
+      assert(bytes.toString('ascii', 8, 12) === 'WEBP', 'Preview must be flattened WebP')
+    }
+  }
+}
+for (const dir of ['public', 'out']) {
+  const previewDir = path.join(dir, 'certificates')
+  if (fs.existsSync(previewDir)) for (const file of files(previewDir)) {
+    assert(previewPaths.has('/' + path.relative(dir, file).replaceAll('\\', '/')), 'Unapproved certificate preview in export')
+  }
+}
 assert(!html.includes('fonts.googleapis.com') && !html.includes('cdnjs.cloudflare.com') && !html.includes('cdn.jsdelivr.net'), 'Third-party asset dependency reintroduced')
 const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([^<]+)<\/script>/g)].map(match => JSON.parse(match[1]))
 assert(schemas.some(value => value['@type'] === 'WebSite' && value.url === 'https://fayajnakib.com/'), 'Missing canonical WebSite schema')
