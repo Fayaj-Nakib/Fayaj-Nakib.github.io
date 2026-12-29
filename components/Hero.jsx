@@ -152,7 +152,7 @@ export default function Hero({ yearsExperience }) {
                         </a>
                         <a
                             href="#projects"
-                            className="inline-flex items-center gap-1 px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:text-brand-primary dark:hover:text-brand-accent hover:decoration-current transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-accent focus:ring-offset-2 rounded-xl"
+                            className="inline-flex items-center gap-1 px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-accent transition-colors"
                         >
                             View Work
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
