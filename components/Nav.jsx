@@ -119,7 +119,7 @@ export default function Nav() {
                         href="#contact"
                         className="px-4 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-600 dark:text-gray-300 hover:border-brand-primary dark:hover:border-brand-accent hover:text-brand-primary dark:hover:text-brand-accent transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-1"
                     >
-                        Request CV
+                        Ask for my CV
                     </a>
                     <a
                         href="#contact"
@@ -194,7 +194,7 @@ export default function Nav() {
                                 className="px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-center text-gray-700 dark:text-gray-300 hover:border-brand-primary dark:hover:border-brand-accent hover:text-brand-primary dark:hover:text-brand-accent transition-all"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Request CV
+                                Ask for my CV
                             </a>
                             <a
                                 href="#contact"

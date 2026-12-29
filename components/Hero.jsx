@@ -148,11 +148,11 @@ export default function Hero({ yearsExperience }) {
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
-                            Request CV
+                            Ask for my CV
                         </a>
                         <a
                             href="#projects"
-                            className="inline-flex items-center gap-1 px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-accent transition-colors"
+                            className="inline-flex items-center gap-1 px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:text-brand-primary dark:hover:text-brand-accent hover:decoration-current transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-accent focus:ring-offset-2 rounded-xl"
                         >
                             View Work
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
