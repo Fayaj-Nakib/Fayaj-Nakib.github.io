@@ -31,7 +31,7 @@ export default function ProjectCard({ title, desc, tags, github, live, year }) {
                         </svg>
                     </div>
                     {year && (
-                        <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700/50 px-2.5 py-1 rounded-full border border-gray-100 dark:border-gray-700 whitespace-nowrap flex-shrink-0">
+                        <span className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700/50 px-2.5 py-1 rounded-full border border-gray-100 dark:border-gray-700 whitespace-nowrap flex-shrink-0">
                             {year}
                         </span>
                     )}
@@ -66,7 +66,7 @@ export default function ProjectCard({ title, desc, tags, github, live, year }) {
                     {tags.map((tag) => (
                         <span
                             key={tag}
-                            className="text-xs px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-lg font-medium border border-gray-200 dark:border-gray-700"
+                            className="text-[11px] px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-lg font-medium border border-gray-200 dark:border-gray-700"
                         >
                             {tag}
                         </span>

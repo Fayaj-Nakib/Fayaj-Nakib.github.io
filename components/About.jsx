@@ -114,7 +114,7 @@ export default function About() {
                             viewport={{ once: true }}
                             transition={{ delay: 0.3, duration: 0.4 }}
                         >
-                            <p className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
                                 What I care about
                             </p>
                             <div className="flex flex-wrap gap-2">
@@ -145,7 +145,7 @@ export default function About() {
                                     {fact.icon}
                                 </div>
                                 <div className="min-w-0">
-                                    <div className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                                    <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                                         {fact.label}
                                     </div>
                                     <div className="text-sm font-semibold text-gray-900 dark:text-white mt-0.5 leading-snug">
